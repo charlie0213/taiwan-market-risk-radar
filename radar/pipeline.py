@@ -25,6 +25,7 @@ from radar.baseline_model import (
     run_feature_ablation,
 )
 from radar.config import RadarConfig
+from radar.close_horizons import build_close_horizon_forecast
 from radar.data_fetcher import (
     fetch_finmind_chip_panel,
     fetch_yahoo_panel,
@@ -524,6 +525,7 @@ def build_risk_payload(
         },
         "sub_risk_scores": sub_risk_scores,
         "horizon_probabilities": horizon_probabilities,
+        "close_horizon_forecast": build_close_horizon_forecast(clean_panel["taiex_close"], feats),
         "history_series": history_series,
         "model_limitations": list(MODEL_LIMITATIONS),
         "feature_contributions": latest_pred["feature_contributions"],
