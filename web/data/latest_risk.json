@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-03T14:55:09.688399+00:00",
+  "generated_at_utc": "2026-12-03T15:29:18.628708+00:00",
   "latest_data_date": "2026-12-03",
   "oos_evaluation_end_date": "2026-11-05",
   "final_model_train_end_date": "2026-11-05",
@@ -6062,12 +6062,12 @@
     "note": "美股與匯率特徵採前一個已結束美股交易日對齊；台股籌碼特徵為 T 日盤後公布（tw_post_close_t），策略回測改採 T+1 開盤價執行換倉以反映隔夜跳空。"
   },
   "latest_alert_transition": {
-    "prev_risk_level": "高度警戒",
-    "prev_risk_score": 63.3,
+    "prev_risk_level": "高風險警戒",
+    "prev_risk_score": 63.0,
     "current_risk_level": "高風險警戒",
     "current_risk_score": 63.0,
-    "score_delta": -0.3,
-    "level_changed": true,
-    "message": "風險等級跨階變動：高度警戒 → 高風險警戒，風險分數由 63.3 變動至 63.0（-0.3）。"
+    "score_delta": 0.0,
+    "level_changed": false,
+    "message": "風險等級維持 高風險警戒（分數 63.0（較前次 +0.0））。"
   }
 }
