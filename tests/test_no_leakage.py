@@ -415,7 +415,7 @@ class TestNoLeakageAndGuardrails(unittest.TestCase):
 
             # 第 1 次執行：無歷史前值，level_changed 必為 False
             rec1, tr1 = record_and_export_daily_update(
-                payload=_make_payload("2026-11-25", 45.0, "低風險"),
+                payload=_make_payload("2026-11-25", 63.3, "高度警戒"),
                 output_path=out_json,
                 history_path=hist_jsonl,
                 run_at_utc="2026-11-25T10:00:00+00:00",
@@ -426,24 +426,25 @@ class TestNoLeakageAndGuardrails(unittest.TestCase):
 
             # 第 2 次執行：同等級，level_changed 仍為 False
             rec2, tr2 = record_and_export_daily_update(
-                payload=_make_payload("2026-11-26", 52.5, "低風險"),
+                payload=_make_payload("2026-11-26", 63.0, "高風險警戒"),
                 output_path=out_json,
                 history_path=hist_jsonl,
                 run_at_utc="2026-11-26T10:00:00+00:00",
             )
-            self.assertEqual(tr2["prev_risk_level"], "低風險")
+            self.assertEqual(tr2["prev_risk_level"], "高風險警戒")
+            self.assertEqual(tr2["current_risk_level"], "高風險警戒")
             self.assertFalse(tr2["level_changed"])
             self.assertFalse(rec2["level_changed"])
 
-            # 第 3 次執行：跨階變動（低風險 -> 高警戒），level_changed 必為 True
+            # 第 3 次執行：分數真正跨階，level_changed 必為 True
             rec3, tr3 = record_and_export_daily_update(
                 payload=_make_payload("2026-11-27", 81.2, "高警戒"),
                 output_path=out_json,
                 history_path=hist_jsonl,
                 run_at_utc="2026-11-27T10:00:00+00:00",
             )
-            self.assertEqual(tr3["prev_risk_level"], "低風險")
-            self.assertEqual(tr3["current_risk_level"], "高警戒")
+            self.assertEqual(tr3["prev_risk_level"], "高風險警戒")
+            self.assertEqual(tr3["current_risk_level"], "極端風險")
             self.assertTrue(tr3["level_changed"])
             self.assertTrue(rec3["level_changed"])
 
@@ -454,7 +455,7 @@ class TestNoLeakageAndGuardrails(unittest.TestCase):
                 if line.strip()
             ]
             self.assertEqual(len(lines), 3)
-            self.assertEqual(lines[-1]["risk_level"], "高警戒")
+            self.assertEqual(lines[-1]["risk_level"], "極端風險")
             self.assertTrue(lines[-1]["level_changed"])
 
             # 檢查 latest_risk.json 同步寫入 latest_alert_transition
@@ -464,8 +465,8 @@ class TestNoLeakageAndGuardrails(unittest.TestCase):
             )
             self.assertIn("latest_alert_transition", exported)
             self.assertTrue(exported["latest_alert_transition"]["level_changed"])
-            self.assertEqual(exported["latest_alert_transition"]["prev_risk_level"], "低風險")
-            self.assertEqual(exported["latest_alert_transition"]["current_risk_level"], "高警戒")
+            self.assertEqual(exported["latest_alert_transition"]["prev_risk_level"], "高風險警戒")
+            self.assertEqual(exported["latest_alert_transition"]["current_risk_level"], "極端風險")
 
 
 if __name__ == "__main__":

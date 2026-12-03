@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -51,19 +52,20 @@ def compute_alert_transition(
 ) -> Dict[str, Any]:
     """比對前期與當期風險等級，計算跨階變動資訊。"""
     latest = payload.get("latest", {})
-    current_level = str(latest.get("risk_level", "未知"))
     current_score = latest.get("risk_score")
-    prev_level = (
-        str(prev_record["risk_level"])
-        if prev_record is not None and prev_record.get("risk_level") is not None
-        else None
-    )
     prev_score = prev_record.get("risk_score") if prev_record is not None else None
+    cfg = RadarConfig()
+    def level_for(score: Any) -> Optional[str]:
+        if isinstance(score, (int, float)) and math.isfinite(score):
+            return cfg.risk_level_label(score)
+        return None
 
-    level_changed = prev_level is not None and prev_level != current_level
+    prev_level = level_for(prev_score)
+    current_level = level_for(current_score)
+    level_changed = prev_level is not None and current_level is not None and prev_level != current_level
 
     score_delta: Optional[float] = None
-    if isinstance(prev_score, (int, float)) and isinstance(current_score, (int, float)):
+    if prev_level is not None and current_level is not None:
         score_delta = round(float(current_score) - float(prev_score), 1)
 
     if level_changed:
@@ -74,6 +76,8 @@ def compute_alert_transition(
             f"風險等級跨階變動：{prev_level} → {current_level}，"
             f"風險分數由 {prev_score} 變動至 {current_score}{delta_str}。"
         )
+    elif current_level is None:
+        message = "當期風險分數缺漏，無法比較等級。"
     elif prev_level is None:
         message = f"首次建立預警歷史紀錄：當前風險等級 {current_level}（分數 {current_score}）。"
     else:
@@ -107,7 +111,7 @@ def append_alert_history(
             "latest_data_date": payload.get("latest_data_date"),
             "taiex_close": latest.get("taiex_close"),
             "risk_score": latest.get("risk_score"),
-            "risk_level": latest.get("risk_level"),
+            "risk_level": transition.get("current_risk_level"),
             "event_probability": latest.get("event_probability"),
             "model_version": payload.get("model_version"),
             "prev_risk_level": transition.get("prev_risk_level"),
