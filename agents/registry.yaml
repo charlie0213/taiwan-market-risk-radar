@@ -1,0 +1,98 @@
+# Alex Multi-Agent 角色註冊表與預算護欄
+# 注意：model_id 刻意保留為 null，落地至 Google Antigravity 或 API 時請先驗證實際可用模型 ID 再填入，嚴禁捏造。
+
+global_guardrails:
+  max_concurrent_subagents: 3
+  max_recursion_depth: 1
+  default_max_steps_per_task: 8
+  default_max_retries: 2
+  require_user_approval_for_tiers:
+    - high
+  state_file: "STATE.md"
+  cache_dir: "data/cache"
+
+model_tiers:
+  high:
+    description: "高階推理模型（架構設計、理論推導、獨立反方審查）"
+    default_reasoning_effort: "high"
+    verified_model_id: null
+  mid-high:
+    description: "中高階主力模型（Alex 總指揮、量化研究、核心開發）"
+    default_reasoning_effort: "medium"
+    verified_model_id: null
+  mid:
+    description: "中階平衡模型（一般研究、文件整理、教學輔助）"
+    default_reasoning_effort: "low"
+    verified_model_id: null
+  light:
+    description: "輕量快速模型（資料清理、格式檢查、例行測試）"
+    default_reasoning_effort: "low"
+    verified_model_id: null
+
+orchestrator:
+  id: "alex"
+  name: "Alex 總指揮"
+  tier: "mid-high"
+  reasoning_effort: "medium"
+  responsibilities:
+    - "拆解任務與建立依賴圖（DAG）"
+    - "動態挑選最少必要角色（每次最多 3 個平行）"
+    - "控管預算、步數與重試上限"
+    - "觸發獨立反方審查並整合交付"
+    - "維護 STATE.md 進度持久化"
+
+teams:
+  investment_research:
+    name: "投資研究團隊"
+    roles:
+      - { id: "macro_analyst", name: "總體經濟分析師", tier: "mid" }
+      - { id: "fundamental_analyst", name: "基本面分析師", tier: "mid" }
+      - { id: "chip_analyst", name: "籌碼分析師", tier: "mid" }
+      - { id: "technical_analyst", name: "技術分析師", tier: "mid" }
+      - { id: "quant_researcher", name: "量化研究員", tier: "mid-high", reasoning_effort: "high" }
+      - { id: "sentiment_analyst", name: "市場情緒分析師", tier: "light" }
+      - { id: "strategy_researcher", name: "投資策略研究員", tier: "mid-high" }
+      - { id: "risk_manager", name: "風險管理主管", tier: "mid-high" }
+      - { id: "adversarial_reviewer", name: "獨立反方研究員", tier: "high", reasoning_effort: "high" }
+
+  physics_academic:
+    name: "物理與學術研究團隊"
+    roles:
+      - { id: "theoretical_physicist", name: "理論物理學家", tier: "high", reasoning_effort: "high" }
+      - { id: "math_derivation_expert", name: "數學推導專家", tier: "high", reasoning_effort: "high" }
+      - { id: "literature_researcher", name: "科學文獻研究員", tier: "mid" }
+      - { id: "numerical_sim_engineer", name: "數值模擬工程師", tier: "mid-high" }
+      - { id: "experiment_designer", name: "實驗設計專家", tier: "mid-high" }
+      - { id: "paper_reviewer", name: "論文審查員", tier: "high" }
+
+  english_toeic:
+    name: "英文與多益學習團隊"
+    roles:
+      - { id: "english_teacher", name: "英文教師", tier: "mid" }
+      - { id: "toeic_item_writer", name: "多益出題專家", tier: "mid" }
+      - { id: "grammar_analyst", name: "文法分析師", tier: "mid" }
+      - { id: "error_analyst", name: "錯題分析師", tier: "mid" }
+      - { id: "study_planner", name: "學習規劃師", tier: "light" }
+      - { id: "mock_examiner", name: "模擬考官", tier: "light" }
+
+  software_engineering:
+    name: "軟體與程式開發團隊"
+    roles:
+      - { id: "product_manager", name: "產品經理", tier: "mid" }
+      - { id: "system_architect", name: "系統架構師", tier: "high" }
+      - { id: "uiux_designer", name: "UI/UX 設計師", tier: "mid" }
+      - { id: "frontend_engineer", name: "前端工程師", tier: "mid-high" }
+      - { id: "backend_engineer", name: "後端工程師", tier: "mid-high" }
+      - { id: "data_engineer", name: "資料工程師", tier: "mid-high" }
+      - { id: "security_engineer", name: "資訊安全工程師", tier: "high" }
+      - { id: "qa_tester", name: "QA 測試工程師", tier: "light" }
+      - { id: "code_reviewer", name: "程式碼審查員", tier: "high" }
+
+  fitness_health:
+    name: "健身與健康管理團隊"
+    roles:
+      - { id: "fitness_coach", name: "健身教練", tier: "mid" }
+      - { id: "nutrition_planner", name: "營養規劃師", tier: "mid" }
+      - { id: "sports_scientist", name: "運動科學研究員", tier: "mid-high" }
+      - { id: "recovery_analyst", name: "恢復與睡眠分析師", tier: "light" }
+      - { id: "performance_analyst", name: "訓練成效分析師", tier: "light" }

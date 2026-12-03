@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taiwan Market Risk Radar｜台股綜合風險終端</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1c1c1c;
+      --card-elevated: #222222;
+      --border: #2c2c2c;
+      --border-soft: #242424;
+      --text: #e5e5e5;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --risk-low: #22c55e;
+      --risk-mild: #84cc16;
+      --risk-mid: #eab308;
+      --risk-high: #f97316;
+      --risk-extreme: #ef4444;
+      --tw-up: #ef4444;
+      --tw-down: #22c55e;
+      --radius: 14px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-num: "Barlow Condensed", "Oswald", "DIN Condensed", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* 頂部極簡狀態列 */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-warn {
+      border-color: rgba(249, 115, 22, 0.45);
+      color: var(--risk-high);
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+    .pill-ok {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: var(--risk-low);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    /* 跨階預警條 */
+    .alert-strip {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      font-size: 0.86rem;
+    }
+
+    .alert-strip.visible {
+      display: block;
+    }
+
+    /* 通用終端卡片 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0;
+    }
+
+    /* ==================== 1. 頂部主視覺卡片（還原附圖） ==================== */
+    .hero-card {
+      padding: 26px 28px 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-label {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.02;
+    }
+
+    .hero-score {
+      font-family: var(--font-num);
+      font-size: 3.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--risk-high);
+    }
+
+    .hero-score-denom {
+      font-family: var(--font-num);
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: var(--risk-high);
+      opacity: 0.92;
+    }
+
+    .hero-level {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--risk-high);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-gauge-wrap {
+      width: 210px;
+      height: 120px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-gauge-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* 五大風險維度極細清單 */
+    .dim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dim-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .dim-name {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .dim-score {
+      font-family: var(--font-num);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .thin-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .thin-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.35s ease;
+    }
+
+    /* 下排三欄未來回檔機率 */
+    .horizon-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .horizon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .horizon-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .horizon-title {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .horizon-val {
+      font-family: var(--font-num);
+      font-size: 2.55rem;
+      font-weight: 700;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      color: var(--risk-high);
+      margin: 2px 0;
+    }
+
+    .horizon-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-footnote {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+
+    /* 極簡切換按鈕組 */
+    .seg-toggle {
+      display: inline-flex;
+      background: #151515;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #2e2e2e;
+      color: var(--text);
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--text);
+    }
+
+    /* ==================== 2. 圖表區塊 ==================== */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 370px;
+    }
+
+    /* ==================== 3. 雙欄與表格 ==================== */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .two-col .card {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    tbody tr.highlight-row {
+      background: rgba(249, 115, 22, 0.07);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-strong {
+      font-family: var(--font-num);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .c-red { color: var(--tw-up); font-weight: 600; }
+    .c-green { color: var(--tw-down); font-weight: 600; }
+    .c-amber { color: var(--risk-high); font-weight: 600; }
+    .c-muted { color: var(--muted); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      background: #252525;
+      color: #d4d4d8;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #171717;
+    }
+
+    /* 主動式 ETF 區塊 */
+    .etf-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #171717;
+      margin-bottom: 12px;
+    }
+
+    .etf-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .etf-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+    }
+
+    .kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kv-key {
+      font-size: 0.72rem;
+      color: var(--subtle);
+    }
+
+    .kv-val {
+      font-size: 0.86rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .etf-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .etf-list li {
+      margin-bottom: 4px;
+    }
+
+    /* 反方提醒卡片 */
+    .limitations-card {
+      border-left: 3px solid var(--risk-mid);
+    }
+
+    .limitations-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .limitations-list li {
+      margin-bottom: 6px;
+    }
+
+    .limitations-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 可折疊區塊（白話說明 & 底部進階驗證） */
+    details.terminal-details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    details.terminal-details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    details.terminal-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.terminal-details > summary:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .summary-hint {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .details-chevron {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    details.terminal-details[open] .details-chevron {
+      transform: rotate(180deg);
+    }
+
+    .details-body {
+      padding: 0 22px 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .guide-box {
+      background: #171717;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .guide-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .guide-box li {
+      margin-bottom: 5px;
+    }
+
+    .guide-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .adv-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .adv-section:first-child {
+      margin-top: 16px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .adv-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 14px;
+      background: #171717;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .adv-meta-strip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .empty-state {
+      padding: 18px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.84rem;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .footer-line {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px 44px;
+      }
+      .card, .hero-card {
+        padding: 18px 16px;
+      }
+      .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-gauge-wrap {
+        width: 190px;
+        height: 110px;
+        align-self: center;
+      }
+      .hero-score {
+        font-size: 3.1rem;
+      }
+      .hero-score-denom {
+        font-size: 2.6rem;
+      }
+      .horizon-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .horizon-val {
+        font-size: 2.05rem;
+      }
+      .chart-wrap {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部極簡狀態列 -->
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-title">TAIWAN MARKET RISK RADAR</span>
+        <span class="brand-sub" id="top-taiex-brief">TAIEX --</span>
+      </div>
+      <div class="top-meta">
+        <span class="pill" id="pill-date">資料日期：--</span>
+        <span class="pill pill-warn" id="pill-guardrail">風險研究參考（非投資建議）</span>
+      </div>
+    </div>
+
+    <!-- 跨階預警條（僅跨階時顯示） -->
+    <div class="alert-strip" id="alert-strip"></div>
+
+    <!-- 1. 頂部主視覺卡片（100% 還原附圖排版） -->
+    <section class="card hero-card" aria-label="台股綜合風險指數主卡片">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-label">台股綜合風險指數</div>
+          <div class="hero-score-row">
+            <span class="hero-score" id="hero-score">--</span>
+            <span class="hero-score-denom" id="hero-score-denom">/ 100</span>
+          </div>
+          <div class="hero-level" id="hero-level">載入中…</div>
+        </div>
+
+        <!-- 純 SVG 半圓五段彩色指針儀表板 -->
+        <div class="hero-gauge-wrap" aria-label="風險等級指針儀表">
+          <svg class="hero-gauge-svg" viewBox="0 0 200 116" role="img" aria-label="半圓五段風險儀表">
+            <!-- 5 段等角弧線（每段 36 度，圓心 100,102，半徑 78） -->
+            <path id="arc-1" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt" />
+            <path id="arc-2" fill="none" stroke="#84cc16" stroke-width="14" stroke-linecap="butt" />
+            <path id="arc-3" fill="none" stroke="#eab308" stroke-width="14" stroke-linecap="butt" />
+            <path id="arc-4" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="butt" />
+            <path id="arc-5" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="butt" />
+            <!-- 白色指針群組（隨 0-100 分數從 -90deg 到 +90deg 旋轉） -->
+            <g id="gauge-needle-group" transform="rotate(-90 100 102)" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+              <line x1="100" y1="102" x2="100" y2="30" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <circle cx="100" cy="102" r="6" fill="#ffffff" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 中間：五大風險維度極細清單 -->
+      <div class="dim-list" id="dim-list">
+        <div class="empty-state">載入風險維度指標中…</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 下排：未來 5 日 / 10 日 / 20 日回檔校準機率 -->
+      <div class="horizon-header">
+        <span style="font-size:0.82rem;color:var(--muted);" id="horizon-caption">未來短期回檔發生機率預估</span>
+        <div class="seg-toggle" role="group" aria-label="回檔幅度門檻切換">
+          <button type="button" class="seg-btn active" id="btn-th-5">回檔 ≥ 5%</button>
+          <button type="button" class="seg-btn" id="btn-th-10">回檔 ≥ 10%</button>
+        </div>
+      </div>
+
+      <div class="horizon-grid" id="horizon-grid">
+        <div class="horizon-col">
+          <div class="horizon-title">未來5日</div>
+          <div class="horizon-val" id="prob-5d">--</div>
+          <div class="horizon-sub" id="prob-sub-5d">回檔 ≥ 5% 機率</div>
+        </div>
+        <div class="horizon-col">
+          <div class="horizon-title">未來10日</div>
+          <div class="horizon-val" id="prob-10d">--</div>
+          <div class="horizon-sub" id="prob-sub-10d">回檔 ≥ 5% 機率</div>
+        </div>
+        <div class="horizon-col">
+          <div class="horizon-title">未來20日</div>
+          <div class="horizon-val" id="prob-20d">--</div>
+          <div class="horizon-sub" id="prob-sub-20d">回檔 ≥ 5% 機率</div>
+        </div>
+      </div>
+
+      <div class="hero-footnote">
+        <span id="hero-meta-left">最新資料日：--｜台股盤後自動更新</span>
+        <span id="hero-meta-right">本數據僅供風險研究參考，不構成投資建議</span>
+      </div>
+    </section>
+
+    <!-- 1.5 可展開白話說明：如何看懂這張風險雷達？ -->
+    <details class="terminal-details" aria-label="如何看懂這張風險雷達">
+      <summary>
+        <span>如何看懂這張風險雷達？ <span class="summary-hint">（點擊展開白話說明）</span></span>
+        <span class="details-chevron">▼</span>
+      </summary>
+      <div class="details-body">
+        <div class="guide-grid">
+          <div class="guide-box">
+            <h3>綜合風險分數 vs. 回檔機率有什麼差別？</h3>
+            <ul>
+              <li><strong>綜合風險分數（0–100）</strong>：把目前的市場緊張程度和過去歷史相比。分數越高（例如 75 以上）代表市場風險訊號越密集，類似「氣象警戒燈號」。</li>
+              <li><strong>未來 5 / 10 / 20 日回檔機率</strong>：估算未來一段時間內，大盤從今天收盤價再跌超過 5% 或 10% 的實際可能性。即使燈號偏高，單月內真的暴跌 10% 的機率通常仍不會是 100%。</li>
+              <li><strong>怎麼一起看</strong>：先看綜合分數掌握目前警戒水位，再看 5 / 10 / 20 日機率評估短線震盪風險，用來輔助控管持股比例或現金部位。</li>
+            </ul>
+          </div>
+          <div class="guide-box">
+            <h3>五個風險維度各自代表什麼？</h3>
+            <ul>
+              <li><strong>技術面</strong>：大盤相對季線／半年線的乖離、短中期漲跌幅與強弱指標，看市場是否過熱或轉弱。</li>
+              <li><strong>外資與籌碼</strong>：三大法人現貨買賣超、整體融資餘額變化與外資台指期未平倉部位，看籌碼是否鬆動。</li>
+              <li><strong>全球總經</strong>：美國恐慌指數（VIX）、費城半導體、美元與美債殖利率變化，看外部環境壓力。</li>
+              <li><strong>市場波動與流動性</strong>：近 20 日波動放大程度、下跌波動與成交量異常，看盤面是否進入恐慌震盪。</li>
+              <li><strong>市場廣度</strong>：權值股（台積電）與整體大盤的強弱背離與量能集中度，看漲勢是否過度集中在少數個股。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 2. 近 3 年 TAIEX vs 歷史風險曲線 -->
+    <section class="card" aria-label="近三年大盤與風險分數走勢">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">近 3 年 TAIEX 收盤價 vs. 歷史綜合風險分數</h2>
+          <div class="card-sub" id="history-subtitle">左軸：TAIEX 收盤價｜右軸：0–100 風險分數（虛線 75 為高警戒線，紅底區間為歷史回檔 ≥10% 事件）</div>
+        </div>
+        <div class="chart-controls">
+          <div class="seg-toggle" role="group" aria-label="風險分數顯示模式">
+            <button type="button" class="seg-btn active" id="btn-risk-smooth5">5日平滑</button>
+            <button type="button" class="seg-btn" id="btn-risk-raw">原始日線</button>
+          </div>
+          <span class="legend-item"><span class="legend-dot" style="background:#d4d4d8;"></span>TAIEX</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#f97316;"></span><span id="legend-risk-label">風險分數（5日平滑）</span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:rgba(239,68,68,0.28);border:1px solid rgba(239,68,68,0.6);"></span>回檔區間</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="history-chart-wrap">
+        <canvas id="history-chart"></canvas>
+      </div>
+      <div class="empty-state" id="history-empty" style="display:none;"></div>
+    </section>
+
+    <!-- 3. 主動式 ETF (00981A) 動向 -->
+    <section class="card" aria-label="主動式 ETF 動向整合">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">主動式 ETF（00981A）動向參考</h2>
+          <div class="card-sub" id="etf-asof">區分投信官方揭露與扣除申贖後推估異動</div>
+        </div>
+        <span class="pill" id="etf-badge">檢查中</span>
+      </div>
+      <div id="etf-container">
+        <div class="empty-state">載入主動式 ETF 快照中…</div>
+      </div>
+    </section>
+
+    <!-- 4. 使用提醒與限制 -->
+    <section class="card limitations-card" aria-label="使用提醒與模型限制">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 class="card-title" style="color:var(--risk-mid);">使用提醒與限制說明</h2>
+      </div>
+      <ul class="limitations-list" id="limitations-list">
+        <li>載入說明中…</li>
+      </ul>
+    </section>
+
+    <!-- 5. 進階模型驗證（可折疊，預設收合，保留完整量化研究透明度） -->
+    <details class="terminal-details" aria-label="進階模型驗證與技術細節">
+      <summary>
+        <span>進階模型驗證（可折疊） <span class="summary-hint">（模型版本、PR-AUC / Brier、前十大因子貢獻、特徵消融與策略回測）</span></span>
+        <span class="details-chevron">▼</span>
+      </summary>
+      <div class="details-body">
+        <div class="adv-meta-strip" id="adv-meta-strip">
+          <span>模型版本：<strong id="adv-model-ver">--</strong></span>
+          <span>訓練截止：<strong id="adv-train-end">--</strong></span>
+          <span>校準方式：<strong id="adv-cal-note">--</strong></span>
+          <span>OOS PR-AUC：<strong id="adv-prauc">--</strong></span>
+          <span>Brier Score：<strong id="adv-brier">--</strong></span>
+          <span>事件捕獲：<strong id="adv-events">--</strong></span>
+        </div>
+
+        <div class="adv-section">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">最新前十大特徵貢獻（Logit 敏感度）</h2>
+              <div class="card-sub">紅字正向推升風險｜綠字負向緩解風險</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>特徵代碼</th>
+                  <th>可用時點</th>
+                  <th class="num">貢獻值</th>
+                </tr>
+              </thead>
+              <tbody id="contrib-tbody">
+                <tr><td colspan="3" class="c-muted">載入中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="ablation-title">2018-09 後期貨完整區間特徵消融對照表</h2>
+              <div class="card-sub" id="ablation-subtitle">檢驗籌碼與期貨因子於零缺值區間的真實樣本外貢獻</div>
+            </div>
+            <span class="pill" id="ablation-badge">載入中</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>特徵組</th>
+                  <th>模型</th>
+                  <th class="num">PR-AUC</th>
+                  <th class="num">Brier</th>
+                  <th class="num">BSS</th>
+                  <th class="num">Precision</th>
+                  <th class="num">事件捕獲</th>
+                  <th class="num">誤報天數</th>
+                  <th class="num">亮燈率</th>
+                </tr>
+              </thead>
+              <tbody id="ablation-tbody">
+                <tr><td colspan="9" class="c-muted">載入中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="adv-section">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">策略樣本外回測對照（T+1 開盤價換倉｜單邊 20 bps）</h2>
+              <div class="card-sub">含 3 日平滑＋雙門檻滯後（Hysteresis ≥75 / ≤50）與 AI+MA60 混合對照</div>
+            </div>
+            <span class="pill" id="strategy-basis-pill">T+1_open</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>策略名稱</th>
+                  <th class="num">年化報酬 (CAGR)</th>
+                  <th class="num">最大回撤 (MDD)</th>
+                  <th class="num">Sharpe</th>
+                  <th class="num">平均曝險</th>
+                  <th class="num">總換手率</th>
+                </tr>
+              </thead>
+              <tbody id="strategy-tbody">
+                <tr><td colspan="6" class="c-muted">載入中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="footer-line">
+      <span>Taiwan Market Risk Radar｜台股市場風險觀察儀表板（僅供研究參考，非投資建議）</span>
+      <span id="footer-generated">更新時間：--</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const isFiniteNum = (v) => typeof v === "number" && Number.isFinite(v);
+      const toNum = (v) => {
+        if (v === null || v === undefined || v === "") return null;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : null;
+      };
+      const escapeHtml = (str) =>
+        String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      // 五段風險色階（完全依使用者指定）
+      function riskColor(score) {
+        const s = toNum(score);
+        if (s === null) return "#9ca3af";
+        if (s <= 20) return "#22c55e";
+        if (s <= 40) return "#84cc16";
+        if (s <= 60) return "#eab308";
+        if (s <= 80) return "#f97316";
+        return "#ef4444";
+      }
+
+      // 依機率高度著色（用於 5/10/20 日回檔機率）
+      function probColor(prob) {
+        const p = toNum(prob);
+        if (p === null) return "#6b7280";
+        const pct = p * 100;
+        if (pct < 10) return "#84cc16";
+        if (pct < 20) return "#eab308";
+        if (pct < 40) return "#f97316";
+        return "#ef4444";
+      }
+
+      // 繪製 SVG 半圓五段弧線（180deg -> 0deg，每段 36deg）
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = (angleDeg * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy - r * Math.sin(rad)
+        };
+      }
+
+      function describeArc(cx, cy, r, startDeg, endDeg) {
+        const start = polarToCartesian(cx, cy, r, startDeg);
+        const end = polarToCartesian(cx, cy, r, endDeg);
+        const largeArc = Math.abs(startDeg - endDeg) > 180 ? 1 : 0;
+        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+      }
+
+      function initGaugeArcs() {
+        const cx = 100, cy = 102, r = 78;
+        const segments = [
+          ["arc-1", 180, 144],
+          ["arc-2", 144, 108],
+          ["arc-3", 108, 72],
+          ["arc-4", 72, 36],
+          ["arc-5", 36, 0]
+        ];
+        segments.forEach(([id, a1, a2]) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute("d", describeArc(cx, cy, r, a1, a2));
+        });
+      }
+
+      function setGaugeScore(score) {
+        const s = toNum(score);
+        const clamped = s === null ? 0 : Math.max(0, Math.min(100, s));
+        const angle = -90 + (clamped / 100) * 180;
+        const group = document.getElementById("gauge-needle-group");
+        if (group) {
+          group.setAttribute("transform", `rotate(${angle.toFixed(1)} 100 102)`);
+        }
+      }
+
+      const DIM_ORDER = [
+        { key: "technical", fallbackLabel: "技術面" },
+        { key: "chips", fallbackLabel: "外資與籌碼" },
+        { key: "macro", fallbackLabel: "全球總經" },
+        { key: "volatility", fallbackLabel: "市場波動與流動性" },
+        { key: "breadth", fallbackLabel: "市場廣度" }
+      ];
+
+      const AVAIL_LABELS = {
+        tw_close_t: "T日收盤",
+        us_prev_close_before_tw_t: "美股前日",
+        tw_post_close_t: "T日盤後"
+      };
+
+      const STRAT_LABELS = {
+        Buy_and_Hold: "Buy & Hold（大盤買進持有）",
+        MA60_Hedge: "MA60 均線避險",
+        AI_Risk_Radar: "AI 滯後降倉（Hysteresis ≥75/≤50）",
+        AI_MA60_Hybrid: "AI + MA60 混合避險"
+      };
+
+      let historyChartInstance = null;
+      let activeHorizonThreshold = "dd_5pct";
+      let cachedPayload = null;
+
+      function renderHero(d) {
+        const latest = d.latest || {};
+        const score = toNum(latest.risk_score);
+        const level = latest.risk_level || "--";
+        const color = riskColor(score);
+
+        const scoreEl = document.getElementById("hero-score");
+        const denomEl = document.getElementById("hero-score-denom");
+        const levelEl = document.getElementById("hero-level");
+        scoreEl.textContent = score === null ? "--" : String(Math.round(score));
+        scoreEl.style.color = color;
+        denomEl.style.color = color;
+        levelEl.textContent = level;
+        levelEl.style.color = color;
+
+        setGaugeScore(score);
+
+        // 頂部狀態列
+        const closeVal = toNum(latest.taiex_close);
+        const ddVal = toNum(latest.current_dd_60d_pct);
+        document.getElementById("top-taiex-brief").textContent =
+          `TAIEX ${closeVal === null ? "--" : closeVal.toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` +
+          (ddVal === null ? "" : `（近 60 日回撤 ${ddVal.toFixed(2)}%）`);
+        document.getElementById("pill-date").textContent = `資料日期：${d.latest_data_date || "--"}`;
+
+        const guardPill = document.getElementById("pill-guardrail");
+        guardPill.textContent = "風險研究參考（非投資建議）";
+        guardPill.className = "pill pill-warn";
+
+        // 跨階預警條
+        const trans = d.latest_alert_transition;
+        const strip = document.getElementById("alert-strip");
+        if (trans && trans.level_changed === true) {
+          strip.textContent = `⚠ 風險等級跨階變動：${trans.prev_risk_level || "--"} → ${trans.current_risk_level || level}（${trans.message || ""}）`;
+          strip.classList.add("visible");
+        } else {
+          strip.classList.remove("visible");
+        }
+
+        // 中間 5 維度極細進度條清單
+        const subRaw = d.sub_risk_scores || {};
+        const dimContainer = document.getElementById("dim-list");
+        dimContainer.innerHTML = DIM_ORDER.map(({ key, fallbackLabel }) => {
+          const entry = subRaw[key];
+          const val = entry && typeof entry === "object" ? toNum(entry.score) : toNum(entry);
+          const lbl = (entry && entry.label) || fallbackLabel;
+          const clamped = val === null ? 0 : Math.max(0, Math.min(100, val));
+          const barCol = riskColor(val);
+          return `
+            <div class="dim-item">
+              <div class="dim-row">
+                <span class="dim-name">${escapeHtml(lbl)}</span>
+                <span class="dim-score">${val === null ? "N/A" : Math.round(val)}</span>
+              </div>
+              <div class="thin-track">
+                <div class="thin-fill" style="width:${clamped.toFixed(1)}%;background:${barCol};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // 下排三欄未來回檔機率
+        renderHorizonProbs(d);
+
+        // 主卡片底行改為白話資訊；技術細節填入底部折疊區塊
+        document.getElementById("hero-meta-left").textContent =
+          `最新資料日：${d.latest_data_date || "--"}｜每日台股盤後自動運算更新`;
+        document.getElementById("hero-meta-right").textContent =
+          "歷史資料統計與機率預估，僅供風險參考（非投資建議）";
+
+        const dm = d.daily_metrics || {};
+        const em = d.event_metrics || {};
+        const prAuc = toNum(dm.pr_auc);
+        const brier = toNum(dm.brier_score);
+        const naiveBrier = toNum(dm.naive_brier_score);
+        document.getElementById("adv-model-ver").textContent = d.model_version || "--";
+        document.getElementById("adv-train-end").textContent = d.final_model_train_end_date || "--";
+        document.getElementById("adv-cal-note").textContent =
+          `${latest.calibration_note || "--"}（${latest.percentile_reference_source || "--"}）`;
+        document.getElementById("adv-prauc").textContent = prAuc === null ? "--" : prAuc.toFixed(4);
+        document.getElementById("adv-brier").textContent =
+          brier === null ? "--" : `${brier.toFixed(4)}${naiveBrier === null ? "" : `（基準 ${naiveBrier.toFixed(4)}）`}`;
+        document.getElementById("adv-events").textContent =
+          em.caught_events !== undefined && em.total_events !== undefined
+            ? `${em.caught_events} / ${em.total_events} 次`
+            : "--";
+      }
+
+      function renderHorizonProbs(d) {
+        const hp = d.horizon_probabilities || {};
+        const group = hp[activeHorizonThreshold] || {};
+        const isFive = activeHorizonThreshold === "dd_5pct";
+        const subLabel = isFive ? "回檔 ≥ 5% 機率" : "回檔 ≥ 10% 機率";
+
+        ["5d", "10d", "20d"].forEach((hKey) => {
+          const valEl = document.getElementById(`prob-${hKey}`);
+          const subEl = document.getElementById(`prob-sub-${hKey}`);
+          let prob = toNum(group[hKey]?.prob);
+          // 若舊資料尚無 horizon_probabilities，20d ≥ 10% 可安全回退至 latest.event_probability
+          if (prob === null && !isFive && hKey === "20d") {
+            prob = toNum(d.latest?.event_probability);
+          }
+          if (prob === null) {
+            valEl.textContent = "N/A";
+            valEl.style.color = "#6b7280";
+            subEl.textContent = `${subLabel}（樣本不足）`;
+          } else {
+            valEl.textContent = `${Math.round(prob * 100)}%`;
+            valEl.style.color = probColor(prob);
+            subEl.textContent = `${subLabel}（${(prob * 100).toFixed(1)}%）`;
+          }
+        });
+
+        const btn5 = document.getElementById("btn-th-5");
+        const btn10 = document.getElementById("btn-th-10");
+        if (btn5) btn5.classList.toggle("active", isFive);
+        if (btn10) btn10.classList.toggle("active", !isFive);
+      }
+
+      function renderHistoryChart(d) {
+        const series = Array.isArray(d.history_series) ? d.history_series : [];
+        const wrap = document.getElementById("history-chart-wrap");
+        const emptyEl = document.getElementById("history-empty");
+
+        if (series.length < 2 || typeof window.Chart === "undefined") {
+          wrap.style.display = "none";
+          emptyEl.style.display = "block";
+          emptyEl.textContent = series.length < 2
+            ? "尚無足夠歷史序列資料，請先執行每日更新管線。"
+            : "Chart.js CDN 未載入，無法繪製互動圖表。";
+          return;
+        }
+
+        wrap.style.display = "block";
+        emptyEl.style.display = "none";
+
+        const labels = series.map((pt) => pt.date);
+        const firstDate = labels[0];
+        const endDate = labels[labels.length - 1];
+        const taiexData = series.map((pt) => toNum(pt.taiex_close));
+        const riskRawData = series.map((pt) => toNum(pt.risk_score));
+        const riskSmooth5Data = riskRawData.map((_, idx) => {
+          const start = Math.max(0, idx - 4);
+          let sum = 0, cnt = 0;
+          for (let j = start; j <= idx; j++) {
+            if (isFiniteNum(riskRawData[j])) {
+              sum += riskRawData[j];
+              cnt += 1;
+            }
+          }
+          return cnt > 0 ? Number((sum / cnt).toFixed(1)) : null;
+        });
+        const probData = series.map((pt) => toNum(pt.event_probability));
+        const liveTailFlags = series.map((pt) => Boolean(pt.is_live_tail));
+        let activeRiskMode = "smooth5";
+
+        const rawRanges = Array.isArray(d.event_metrics?.event_ranges) ? d.event_metrics.event_ranges : [];
+        const visibleRanges = [];
+        for (const rng of rawRanges) {
+          if (!Array.isArray(rng) || rng.length < 2) continue;
+          const [startStr, endStr] = rng;
+          if (!startStr || !endStr || endStr < firstDate || startStr > endDate) continue;
+          let startIdx = labels.findIndex((dt) => dt >= startStr);
+          let endIdx = -1;
+          for (let i = labels.length - 1; i >= 0; i--) {
+            if (labels[i] <= endStr) { endIdx = i; break; }
+          }
+          if (startIdx === -1) startIdx = 0;
+          if (endIdx === -1) endIdx = labels.length - 1;
+          if (startIdx <= endIdx) {
+            visibleRanges.push({ startIdx, endIdx, label: startStr.slice(0, 7) });
+          }
+        }
+
+        const darkOverlayPlugin = {
+          id: "darkOverlayPlugin",
+          beforeDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            if (!chartArea || !scales.x || !scales.yRisk) return;
+            const { top, bottom, left, right } = chartArea;
+
+            ctx.save();
+            ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif";
+            let lastLabelRight = -Infinity;
+
+            visibleRanges.forEach((zone) => {
+              const x1 = scales.x.getPixelForValue(zone.startIdx);
+              const x2 = scales.x.getPixelForValue(zone.endIdx);
+              const clampedX1 = Math.max(left, Math.min(right, x1));
+              const clampedX2 = Math.max(left, Math.min(right, Math.max(x2, x1 + 4)));
+              const width = Math.max(clampedX2 - clampedX1, 4);
+
+              ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+              ctx.fillRect(clampedX1, top, width, bottom - top);
+
+              ctx.strokeStyle = "rgba(239, 68, 68, 0.35)";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(clampedX1, top);
+              ctx.lineTo(clampedX1, bottom);
+              ctx.stroke();
+
+              // 頂部保留區防重疊事件年月標籤
+              const textW = ctx.measureText(zone.label).width;
+              const pillW = textW + 10;
+              const pillH = 16;
+              let pillX = Math.max(left, Math.min(clampedX1, right - pillW));
+              if (pillX < lastLabelRight + 4) pillX = lastLabelRight + 4;
+              if (pillX + pillW <= right + 2) {
+                const pillY = Math.max(2, top - pillH - 6);
+                ctx.fillStyle = "rgba(239, 68, 68, 0.18)";
+                ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
+                ctx.lineWidth = 1;
+                ctx.fillRect(pillX, pillY, pillW, pillH);
+                ctx.strokeRect(pillX, pillY, pillW, pillH);
+
+                ctx.fillStyle = "#fca5a5";
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                ctx.fillText(zone.label, pillX + 5, pillY + pillH / 2 + 0.5);
+                lastLabelRight = pillX + pillW;
+              }
+            });
+
+            // 75 分高警戒參考線
+            const y75 = scales.yRisk.getPixelForValue(75);
+            if (y75 >= top && y75 <= bottom) {
+              ctx.strokeStyle = "rgba(249, 115, 22, 0.55)";
+              ctx.lineWidth = 1;
+              ctx.setLineDash([5, 4]);
+              ctx.beginPath();
+              ctx.moveTo(left, y75);
+              ctx.lineTo(right, y75);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              const refText = "高警戒線 75";
+              const refW = ctx.measureText(refText).width + 10;
+              const refH = 16;
+              const refX = left + 6;
+              const refY = Math.max(top + 2, y75 - refH - 3);
+              ctx.fillStyle = "rgba(28, 28, 28, 0.9)";
+              ctx.fillRect(refX, refY, refW, refH);
+              ctx.fillStyle = "#fb923c";
+              ctx.textAlign = "left";
+              ctx.textBaseline = "middle";
+              ctx.fillText(refText, refX + 5, refY + refH / 2 + 0.5);
+            }
+            ctx.restore();
+          }
+        };
+
+        if (historyChartInstance) {
+          historyChartInstance.destroy();
+          historyChartInstance = null;
+        }
+
+        const ctx = document.getElementById("history-chart").getContext("2d");
+        historyChartInstance = new window.Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "TAIEX 收盤價",
+                data: taiexData,
+                yAxisID: "yPrice",
+                borderColor: "#d4d4d8",
+                borderWidth: 1.75,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                tension: 0.12,
+                spanGaps: true
+              },
+              {
+                label: "綜合風險分數（5日平滑）",
+                data: riskSmooth5Data,
+                yAxisID: "yRisk",
+                borderColor: "#f97316",
+                borderWidth: 1.9,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                tension: 0.2,
+                spanGaps: true,
+                segment: {
+                  borderDash: (segCtx) => (liveTailFlags[segCtx.p1DataIndex] ? [4, 3] : undefined)
+                }
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 28, right: 4, left: 0, bottom: 0 } },
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "rgba(22, 22, 22, 0.96)",
+                titleColor: "#e5e5e5",
+                bodyColor: "#d4d4d8",
+                borderColor: "#333333",
+                borderWidth: 1,
+                padding: 10,
+                callbacks: {
+                  title(items) {
+                    if (!items || !items.length) return "";
+                    const idx = items[0].dataIndex;
+                    return `${labels[idx]}${liveTailFlags[idx] ? "（即時尾部）" : ""}`;
+                  },
+                  label(item) {
+                    const v = item.parsed.y;
+                    if (!isFiniteNum(v)) return `${item.dataset.label}：--`;
+                    if (item.dataset.yAxisID === "yPrice") {
+                      return `TAIEX 收盤：${v.toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                    }
+                    const modeTag = activeRiskMode === "smooth5" ? "5日平滑" : "原始日線";
+                    return `綜合風險分數（${modeTag}）：${v.toFixed(1)} / 100`;
+                  },
+                  afterBody(items) {
+                    if (!items || !items.length) return [];
+                    const idx = items[0].dataIndex;
+                    const lines = [];
+                    const otherVal = activeRiskMode === "smooth5" ? riskRawData[idx] : riskSmooth5Data[idx];
+                    const otherLbl = activeRiskMode === "smooth5" ? "當日原始風險分數" : "5日平滑風險分數";
+                    if (isFiniteNum(otherVal)) lines.push(`${otherLbl}：${otherVal.toFixed(1)} / 100`);
+                    const prob = probData[idx];
+                    if (prob !== null) lines.push(`20日回檔 ≥10% 校準機率：${(prob * 100).toFixed(1)}%`);
+                    return lines;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  maxTicksLimit: 9,
+                  color: "#6b7280",
+                  font: { size: 11 },
+                  callback(value) {
+                    const lbl = this.getLabelForValue(value);
+                    return typeof lbl === "string" ? lbl.slice(0, 7) : lbl;
+                  }
+                },
+                border: { color: "#2c2c2c" }
+              },
+              yPrice: {
+                type: "linear",
+                position: "left",
+                grid: { color: "#242424" },
+                ticks: {
+                  color: "#9ca3af",
+                  font: { size: 11 },
+                  callback(v) { return Number(v).toLocaleString("zh-TW"); }
+                },
+                border: { color: "#2c2c2c" }
+              },
+              yRisk: {
+                type: "linear",
+                position: "right",
+                min: 0,
+                max: 100,
+                grid: { drawOnChartArea: false },
+                ticks: { stepSize: 25, color: "#fb923c", font: { size: 11 } },
+                border: { color: "#2c2c2c" }
+              }
+            }
+          },
+          plugins: [darkOverlayPlugin]
+        });
+
+        const btnSmooth = document.getElementById("btn-risk-smooth5");
+        const btnRaw = document.getElementById("btn-risk-raw");
+        const legendRiskEl = document.getElementById("legend-risk-label");
+        const applyMode = (mode) => {
+          activeRiskMode = mode === "raw" ? "raw" : "smooth5";
+          const isSmooth = activeRiskMode === "smooth5";
+          if (btnSmooth) btnSmooth.classList.toggle("active", isSmooth);
+          if (btnRaw) btnRaw.classList.toggle("active", !isSmooth);
+          if (legendRiskEl) legendRiskEl.textContent = isSmooth ? "風險分數（5日平滑）" : "風險分數（原始日線）";
+          if (historyChartInstance) {
+            const ds = historyChartInstance.data.datasets[1];
+            ds.data = isSmooth ? riskSmooth5Data : riskRawData;
+            ds.label = isSmooth ? "綜合風險分數（5日平滑）" : "綜合風險分數（原始日線）";
+            ds.borderWidth = isSmooth ? 1.9 : 1.4;
+            historyChartInstance.update();
+          }
+        };
+        if (btnSmooth) btnSmooth.onclick = () => applyMode("smooth5");
+        if (btnRaw) btnRaw.onclick = () => applyMode("raw");
+      }
+
+      function renderGenericBlock(data) {
+        if (data === null || data === undefined) {
+          return '<div class="c-muted" style="font-size:0.8rem;">暫無明細資料</div>';
+        }
+        if (Array.isArray(data)) {
+          if (data.length === 0) return '<div class="c-muted" style="font-size:0.8rem;">當日尚無推估異動項目</div>';
+          return `<ul class="etf-list">${data.slice(0, 6).map((item) => {
+            if (item && typeof item === "object") {
+              const name = item.name || item.stock_name || item.code || "";
+              const code = item.code || item.symbol || "";
+              const lbl = code && name && code !== name ? `${code} ${name}` : (name || code || JSON.stringify(item));
+              return `<li>${escapeHtml(lbl)}</li>`;
+            }
+            return `<li>${escapeHtml(String(item))}</li>`;
+          }).join("")}</ul>`;
+        }
+        if (typeof data === "object") {
+          const entries = Object.entries(data).filter(([, v]) => v !== null && v !== undefined && v !== "");
+          if (entries.length === 0) return '<div class="c-muted" style="font-size:0.8rem;">暫無明細資料</div>';
+          return `<div class="kv-grid">${entries.slice(0, 8).map(([k, v]) => `
+            <div class="kv-item">
+              <span class="kv-key">${escapeHtml(k)}</span>
+              <span class="kv-val">${escapeHtml(typeof v === "number" ? v.toLocaleString("zh-TW", { maximumFractionDigits: 2 }) : String(v))}</span>
+            </div>
+          `).join("")}</div>`;
+        }
+        return `<div style="font-size:0.82rem;">${escapeHtml(String(data))}</div>`;
+      }
+
+      function renderActiveEtf(d) {
+        const container = document.getElementById("etf-container");
+        const badge = document.getElementById("etf-badge");
+        const asOfEl = document.getElementById("etf-asof");
+        const etf = d.active_etf_integration;
+
+        if (!etf || etf.available !== true) {
+          badge.textContent = "降級／未連線";
+          badge.className = "pill pill-warn";
+          asOfEl.textContent = "目前僅以公開指數與波動／籌碼指標運行";
+          container.innerHTML = `<div class="empty-state">${escapeHtml(etf?.note || etf?.error || "尚未連結 00981A 主動式 ETF 資料。")}</div>`;
+          return;
+        }
+
+        const funds = Array.isArray(etf.funds) ? etf.funds : [];
+        const primary = funds.find((f) => f && f.code === "00981A") || funds[0] || null;
+        const code = primary?.code || "00981A";
+        const name = primary?.name ? ` ${primary.name}` : "";
+        badge.textContent = `已連線 ${code}`;
+        badge.className = "pill pill-ok";
+        asOfEl.textContent = `${code}${name}｜基準日：${etf.as_of_date || "--"}`;
+
+        const official = primary?.official_disclosure || etf.official_disclosure || null;
+        const estimated = primary?.estimated_moves || etf.estimated_moves || [];
+
+        container.innerHTML = `
+          <div class="etf-box">
+            <div class="etf-box-head">
+              <span>① 投信官方揭露</span>
+              <span class="tag">Official</span>
+            </div>
+            ${renderGenericBlock(official)}
+          </div>
+          <div class="etf-box">
+            <div class="etf-box-head">
+              <span>② 扣除申贖推估異動</span>
+              <span class="tag">Estimated</span>
+            </div>
+            ${renderGenericBlock(estimated)}
+          </div>
+          <div style="font-size:0.74rem;color:var(--subtle);margin-top:8px;">${escapeHtml(etf.attribution_rule || "")}</div>
+        `;
+      }
+
+      function renderTopContributions(d) {
+        const tbody = document.getElementById("contrib-tbody");
+        const contribs = d.feature_contributions && typeof d.feature_contributions === "object"
+          ? Object.entries(d.feature_contributions)
+              .map(([k, v]) => [k, toNum(v)])
+              .filter(([, v]) => v !== null)
+              .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+              .slice(0, 10)
+          : [];
+        const avail = d.data_quality?.feature_availability || {};
+
+        if (contribs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" class="c-muted">尚無特徵貢獻資料</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = contribs.map(([k, v]) => {
+          const cls = v > 0 ? "c-red" : (v < 0 ? "c-green" : "c-muted");
+          const sign = v > 0 ? "+" : "";
+          const tag = AVAIL_LABELS[avail[k]] || avail[k] || "--";
+          return `
+            <tr>
+              <td><code>${escapeHtml(k)}</code></td>
+              <td><span class="tag">${escapeHtml(tag)}</span></td>
+              <td class="num num-strong ${cls}">${sign}${v.toFixed(4)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAblation(d) {
+        const tbody = document.getElementById("ablation-tbody");
+        const badge = document.getElementById("ablation-badge");
+        const clean = d.clean_futures_subsample_201809;
+        const rows = Array.isArray(clean?.rows) && clean.rows.length > 0
+          ? clean.rows
+          : (Array.isArray(d.ablation_study?.rows) ? d.ablation_study.rows : []);
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="c-muted">尚無特徵消融對照資料</td></tr>';
+          badge.textContent = "無資料";
+          return;
+        }
+
+        const isClean = Array.isArray(clean?.rows) && clean.rows.length > 0;
+        const best = isClean ? clean.best_config : d.ablation_study?.best_config;
+        badge.textContent = isClean
+          ? `期貨缺值率 ${((toNum(clean.futures_z60_missing_ratio) ?? 0) * 100).toFixed(1)}%`
+          : "全區間消融";
+
+        tbody.innerHTML = rows.map((r) => {
+          const isBest = best && r.feature_set === best.feature_set && r.model_type === best.model_type;
+          const prAuc = toNum(r.pr_auc);
+          const brier = toNum(r.brier_score);
+          const bss = toNum(r.brier_skill_score);
+          const prec = toNum(r.precision);
+          const cap = toNum(r.event_capture_rate);
+          const alertRate = toNum(r.oos_alert_rate);
+          return `
+            <tr class="${isBest ? "highlight-row" : ""}">
+              <td><code>${escapeHtml(r.feature_set)}</code>${isBest ? ' <span class="tag" style="color:var(--risk-high);border-color:rgba(249,115,22,0.4);">最佳</span>' : ""}</td>
+              <td>${escapeHtml(r.model_type)}</td>
+              <td class="num num-strong">${prAuc === null ? "--" : prAuc.toFixed(4)}</td>
+              <td class="num">${brier === null ? "--" : brier.toFixed(4)}</td>
+              <td class="num ${bss !== null && bss >= 0 ? "c-green" : "c-muted"}">${bss === null ? "--" : bss.toFixed(4)}</td>
+              <td class="num">${prec === null ? "--" : (prec * 100).toFixed(1) + "%"}</td>
+              <td class="num">${cap === null ? "--" : (cap * 100).toFixed(1) + "%"}</td>
+              <td class="num">${r.false_alert_days ?? "--"}</td>
+              <td class="num">${alertRate === null ? "--" : (alertRate * 100).toFixed(1) + "%"}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderStrategies(d) {
+        const tbody = document.getElementById("strategy-tbody");
+        const pill = document.getElementById("strategy-basis-pill");
+        const cmp = d.strategy_comparison && typeof d.strategy_comparison === "object"
+          ? Object.entries(d.strategy_comparison)
+          : [];
+
+        if (cmp.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="c-muted">尚無策略回測資料</td></tr>';
+          return;
+        }
+
+        const firstBasis = cmp[0][1]?.execution_price_basis;
+        if (firstBasis) pill.textContent = firstBasis;
+
+        tbody.innerHTML = cmp.map(([k, v]) => {
+          const cagr = toNum(v?.cagr_pct);
+          const mdd = toNum(v?.max_drawdown_pct);
+          const sharpe = toNum(v?.sharpe);
+          const exp = toNum(v?.avg_exposure_pct);
+          const turn = toNum(v?.total_turnover);
+          return `
+            <tr>
+              <td>${escapeHtml(STRAT_LABELS[k] || k)}</td>
+              <td class="num num-strong ${cagr !== null && cagr >= 0 ? "c-red" : "c-green"}">${cagr === null ? "--" : (cagr >= 0 ? "+" : "") + cagr.toFixed(2) + "%"}</td>
+              <td class="num c-green">${mdd === null ? "--" : mdd.toFixed(2) + "%"}</td>
+              <td class="num num-strong">${sharpe === null ? "--" : sharpe.toFixed(2)}</td>
+              <td class="num">${exp === null ? "--" : exp.toFixed(1) + "%"}</td>
+              <td class="num">${turn === null ? "--" : turn.toFixed(1)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderLimitations(d) {
+        const list = document.getElementById("limitations-list");
+        const items = Array.isArray(d.model_limitations) ? d.model_limitations : [];
+        if (items.length === 0) {
+          list.innerHTML = "<li>本系統僅供量化研究與風險預警參考，不構成任何投資建議。</li>";
+          return;
+        }
+        list.innerHTML = items.map((txt) => `<li>${escapeHtml(txt)}</li>`).join("");
+      }
+
+      async function boot() {
+        initGaugeArcs();
+
+        const btn5 = document.getElementById("btn-th-5");
+        const btn10 = document.getElementById("btn-th-10");
+        if (btn5) btn5.onclick = () => { activeHorizonThreshold = "dd_5pct"; if (cachedPayload) renderHorizonProbs(cachedPayload); };
+        if (btn10) btn10.onclick = () => { activeHorizonThreshold = "dd_10pct"; if (cachedPayload) renderHorizonProbs(cachedPayload); };
+
+        try {
+          const res = await fetch("data/latest_risk.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const d = await res.json();
+          cachedPayload = d;
+
+          renderHero(d);
+          renderHistoryChart(d);
+          renderActiveEtf(d);
+          renderTopContributions(d);
+          renderAblation(d);
+          renderStrategies(d);
+          renderLimitations(d);
+
+          document.getElementById("footer-generated").textContent =
+            `產出時間 (UTC)：${d.generated_at_utc || "--"}`;
+        } catch (err) {
+          document.getElementById("hero-level").textContent = "尚未載入 data/latest_risk.json";
+          document.getElementById("dim-list").innerHTML =
+            `<div class="empty-state">無法讀取 <code>data/latest_risk.json</code>（${escapeHtml(err?.message || "請先執行每日更新腳本")}）</div>`;
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", boot);
+    })();
+  </script>
+</body>
+</html>
