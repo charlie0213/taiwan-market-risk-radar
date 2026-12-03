@@ -40,17 +40,17 @@ class RadarConfig:
     # 風險等級初始門檻（待 Phase 2 依歷史樣本外分布校準）
     risk_bands: List[Tuple[int, int, str]] = field(
         default_factory=lambda: [
-            (0, 20, "低風險"),
-            (21, 40, "輕度警戒"),
-            (41, 60, "中度警戒"),
-            (61, 80, "高度警戒"),
-            (81, 100, "極高風險"),
+            (0, 20, "極低風險"),
+            (20, 40, "低風險"),
+            (40, 60, "中性偏謹慎"),
+            (60, 80, "高風險警戒"),
+            (80, 100, "極端風險"),
         ]
     )
 
     def risk_level_label(self, score: float) -> str:
         s = max(0.0, min(100.0, float(score)))
-        for lo, hi, label in self.risk_bands:
-            if lo <= s <= hi:
+        for _, hi, label in self.risk_bands:
+            if s <= hi:
                 return label
-        return "極高風險"
+        return "極端風險"

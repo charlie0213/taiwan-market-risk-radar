@@ -284,6 +284,13 @@ def _compute_multi_horizon_probabilities(
         out[th_key] = {}
         for h in horizons:
             h_key = f"{h}d"
+            lbl_df = compute_forward_labels(close, horizon=h, threshold=th)
+            col_name = f"y_dd_from_t_{h}d_{th_pct}"
+            # Use the same date intersection and mature-label mask as predict_latest_risk.
+            y_series = lbl_df[col_name].reindex(selected_feats.index).dropna()
+            pos_cnt = int((y_series == 1).sum())
+            neg_cnt = int((y_series == 0).sum())
+            sample_counts = {"positive_samples": pos_cnt, "negative_samples": neg_cnt}
             # 主目標直接複用已計算好的最終模型推論結果，確保與頂部卡片數值完全一致
             if h == primary_horizon and abs(th - primary_threshold) < 1e-9:
                 out[th_key][h_key] = {
@@ -293,15 +300,11 @@ def _compute_multi_horizon_probabilities(
                     "raw_prob": _round_or_none(primary_latest_pred["raw_prob"], 4),
                     "calibration_applied": bool(primary_latest_pred["calibration_applied"]),
                     "calibration_note": str(primary_latest_pred["calibration_note"]),
+                    **sample_counts,
                     "status": "ok",
                 }
                 continue
 
-            lbl_df = compute_forward_labels(close, horizon=h, threshold=th)
-            col_name = f"y_dd_from_t_{h}d_{th_pct}"
-            y_series = lbl_df[col_name].dropna()
-            pos_cnt = int((y_series == 1).sum())
-            neg_cnt = int((y_series == 0).sum())
             if pos_cnt < min_positive_samples or neg_cnt < min_positive_samples:
                 out[th_key][h_key] = {
                     "horizon_days": h,
@@ -310,7 +313,7 @@ def _compute_multi_horizon_probabilities(
                     "raw_prob": None,
                     "calibration_applied": False,
                     "calibration_note": f"insufficient_samples(pos={pos_cnt},neg={neg_cnt})",
-                    "positive_samples": pos_cnt,
+                    **sample_counts,
                     "status": "insufficient_samples",
                 }
                 continue
@@ -329,7 +332,7 @@ def _compute_multi_horizon_probabilities(
                     "raw_prob": _round_or_none(pred["raw_prob"], 4),
                     "calibration_applied": bool(pred["calibration_applied"]),
                     "calibration_note": str(pred["calibration_note"]),
-                    "positive_samples": pos_cnt,
+                    **sample_counts,
                     "status": "ok",
                 }
             except Exception as exc:  # noqa: BLE001
@@ -340,7 +343,7 @@ def _compute_multi_horizon_probabilities(
                     "raw_prob": None,
                     "calibration_applied": False,
                     "calibration_note": str(exc),
-                    "positive_samples": pos_cnt,
+                    **sample_counts,
                     "status": "error",
                 }
     return out
