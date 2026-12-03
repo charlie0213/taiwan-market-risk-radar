@@ -2,7 +2,10 @@ name: Daily Taiwan Market Risk Radar & GitHub Pages
 
 on:
   schedule:
-    # 台北時間 (UTC+8) 每週一至週五 21:30 = UTC 13:30
+    # 台北時間 (UTC+8) 每週一至週五 09:15, 12:00, 14:30, 21:30 = UTC 01:15, 04:00, 06:30, 13:30
+    - cron: "15 1 * * 1-5"
+    - cron: "0 4 * * 1-5"
+    - cron: "30 6 * * 1-5"
     - cron: "30 13 * * 1-5"
   workflow_dispatch:
   push:
