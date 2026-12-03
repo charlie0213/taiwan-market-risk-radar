@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-03T15:29:18.628708+00:00",
+  "generated_at_utc": "2026-12-03T15:46:37.876578+00:00",
   "latest_data_date": "2026-12-03",
   "oos_evaluation_end_date": "2026-11-05",
   "final_model_train_end_date": "2026-11-05",
@@ -144,6 +144,84 @@
         "positive_samples": 163,
         "negative_samples": 2712,
         "status": "ok"
+      }
+    }
+  },
+  "close_horizon_forecast": {
+    "target": "close_on_day",
+    "model_version": "close-day-historical-frequency-v1",
+    "candidate_model_version": "close-day-multinomial-v1",
+    "as_of": "2026-12-03",
+    "probabilities": {
+      "dd_5pct": {
+        "5d": {
+          "prob": 0.0276,
+          "status": "ok",
+          "candidate_prob": 0.079,
+          "oos": {
+            "count": 1430,
+            "events": 56,
+            "brier": 0.03818,
+            "baseline_brier": 0.038016
+          }
+        },
+        "10d": {
+          "prob": 0.0577,
+          "status": "ok",
+          "candidate_prob": 0.0977,
+          "oos": {
+            "count": 1911,
+            "events": 124,
+            "brier": 0.061548,
+            "baseline_brier": 0.061138
+          }
+        },
+        "20d": {
+          "prob": 0.1012,
+          "status": "ok",
+          "candidate_prob": 0.1014,
+          "oos": {
+            "count": 1901,
+            "events": 207,
+            "brier": 0.102935,
+            "baseline_brier": 0.098131
+          }
+        }
+      },
+      "dd_10pct": {
+        "5d": {
+          "prob": 0.0064,
+          "status": "ok",
+          "candidate_prob": 0.0104,
+          "oos": {
+            "count": 1430,
+            "events": 13,
+            "brier": 0.00908,
+            "baseline_brier": 0.009036
+          }
+        },
+        "10d": {
+          "prob": 0.0099,
+          "status": "ok",
+          "candidate_prob": 0.0014,
+          "oos": {
+            "count": 1911,
+            "events": 25,
+            "brier": 0.013069,
+            "baseline_brier": 0.012977
+          }
+        },
+        "20d": {
+          "prob": 0.0316,
+          "status": "ok",
+          "candidate_prob": 0.0272,
+          "oos": {
+            "count": 1901,
+            "events": 78,
+            "brier": 0.041478,
+            "baseline_brier": 0.039832
+          }
+        }
       }
     }
   },
