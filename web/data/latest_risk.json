@@ -1,16 +1,16 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-08T11:50:48.012064+00:00",
+  "generated_at_utc": "2026-12-08T15:13:36.881561+00:00",
   "latest_data_date": "2026-12-08",
   "oos_evaluation_end_date": "2026-11-10",
   "final_model_train_end_date": "2026-11-10",
   "target_definition": "未來 20 個交易日內相對於當日收盤最大跌幅 >= 10%",
   "latest": {
     "taiex_close": 38976.81,
-    "risk_score": 70.9,
+    "risk_score": 60.8,
     "risk_level": "高風險警戒",
-    "event_probability": 0.065,
-    "raw_event_probability": 0.0291,
+    "event_probability": 0.046,
+    "raw_event_probability": 0.0178,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
@@ -32,10 +32,12 @@
     },
     "chips": {
       "label": "外資與籌碼",
-      "score": 24.7,
+      "score": 18.5,
       "features": [
         "inst_foreign_net_5d_z",
         "inst_total_net_5d_z",
+        "margin_chg_20d",
+        "margin_taiex_div_20d",
         "futures_foreign_oi_net_z60",
         "futures_foreign_oi_chg_5d"
       ],
@@ -78,8 +80,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.1985,
-        "raw_prob": 0.1698,
+        "prob": 0.1474,
+        "raw_prob": 0.1122,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 122,
@@ -89,8 +91,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.1535,
-        "raw_prob": 0.1235,
+        "prob": 0.0974,
+        "raw_prob": 0.0661,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 287,
@@ -100,8 +102,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.281,
-        "raw_prob": 0.3138,
+        "prob": 0.2073,
+        "raw_prob": 0.1535,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 525,
@@ -113,8 +115,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 10,
-        "prob": 0.0281,
-        "raw_prob": 0.0102,
+        "prob": 0.0162,
+        "raw_prob": 0.0048,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 27,
@@ -124,8 +126,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.0761,
-        "raw_prob": 0.0301,
+        "prob": 0.0575,
+        "raw_prob": 0.0194,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 67,
@@ -135,8 +137,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.065,
-        "raw_prob": 0.0291,
+        "prob": 0.046,
+        "raw_prob": 0.0178,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 165,
@@ -5512,8 +5514,8 @@
     {
       "date": "2026-12-08",
       "taiex_close": 38976.81,
-      "risk_score": 70.9,
-      "event_probability": 0.065,
+      "risk_score": 60.8,
+      "event_probability": 0.046,
       "is_live_tail": true
     }
   ],
@@ -5526,27 +5528,27 @@
     "本系統輸出之綜合風險分數、子維度分數、事件機率與主動式 ETF 快照僅供研究與風險預警參考，不構成任何投資建議。"
   ],
   "feature_contributions": {
-    "bias_ma20": 0.4221,
+    "bias_ma20": 0.2249,
     "bias_ma60": 0.2269,
-    "bias_ma120": -0.7483,
+    "bias_ma120": -0.3623,
     "ret_5d": 0.0,
     "ret_20d": 0.0,
     "rsi_14": 0.0,
-    "realized_vol_20d": 0.0983,
+    "realized_vol_20d": -1.9399,
     "vol_ratio_20_60": -0.3778,
     "downside_vol_20d": 0.1084,
-    "current_dd_60d": -0.1272,
+    "current_dd_60d": -0.9563,
     "vol_zscore_20d": 0.0,
     "tsmc_taiex_div_20d": 0.0,
     "vix_level": -0.3464,
     "vix_chg_5d": 0.0,
-    "sox_ret_20d": 0.4409,
+    "sox_ret_20d": 0.1215,
     "usdtwd_chg_20d": -0.0472,
-    "us10y_diff_20d": -0.3009,
+    "us10y_diff_20d": -0.0337,
     "inst_foreign_net_5d_z": -0.0466,
     "inst_total_net_5d_z": -0.2393,
     "margin_chg_20d": 0.0,
-    "margin_taiex_div_20d": 0.4544,
+    "margin_taiex_div_20d": -0.0459,
     "futures_foreign_oi_net_z60": 0.0,
     "futures_foreign_oi_chg_5d": 0.0
   },
@@ -6047,8 +6049,8 @@
       "inst_foreign_net": 0.0003,
       "inst_trust_net": 0.0003,
       "inst_total_net": 0.0003,
-      "margin_balance": 0.0007,
-      "short_balance": 0.0007,
+      "margin_balance": 0.0003,
+      "short_balance": 0.0003,
       "futures_foreign_oi_net": 0.2857
     },
     "feature_availability": {
@@ -6102,10 +6104,10 @@
         "status": "ok",
         "data_id": null,
         "cache_path": "data/cache/finmind/TaiwanStockTotalMarginPurchaseShortSale.csv",
-        "rows": 8718,
+        "rows": 8721,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-07",
-        "missing_ratio": 0.00069,
+        "last_date": "2026-12-08",
+        "missing_ratio": 0.000345,
         "availability_timing": "tw_post_close_t",
         "columns": [
           "margin_balance",
@@ -6138,12 +6140,12 @@
     "note": "美股與匯率特徵採前一個已結束美股交易日對齊；台股籌碼特徵為 T 日盤後公布（tw_post_close_t），策略回測改採 T+1 開盤價執行換倉以反映隔夜跳空。"
   },
   "latest_alert_transition": {
-    "prev_risk_level": "極端風險",
-    "prev_risk_score": 81.6,
+    "prev_risk_level": "高風險警戒",
+    "prev_risk_score": 70.9,
     "current_risk_level": "高風險警戒",
-    "current_risk_score": 70.9,
-    "score_delta": -10.7,
-    "level_changed": true,
-    "message": "風險等級跨階變動：極端風險 → 高風險警戒，風險分數由 81.6 變動至 70.9（-10.7）。"
+    "current_risk_score": 60.8,
+    "score_delta": -10.1,
+    "level_changed": false,
+    "message": "風險等級維持 高風險警戒（分數 60.8（較前次 -10.1））。"
   }
 }
