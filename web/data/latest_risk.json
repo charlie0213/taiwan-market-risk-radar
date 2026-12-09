@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-09T17:41:17.517381+00:00",
+  "generated_at_utc": "2026-12-09T21:28:25.063905+00:00",
   "latest_data_date": "2026-12-08",
   "oos_evaluation_end_date": "2026-11-10",
   "final_model_train_end_date": "2026-11-10",
@@ -82,7 +82,7 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.1946,
+        "prob": 0.1945,
         "raw_prob": 0.1651,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
@@ -93,7 +93,7 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.0974,
+        "prob": 0.0973,
         "raw_prob": 0.0661,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
@@ -104,7 +104,7 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.1853,
+        "prob": 0.1852,
         "raw_prob": 0.1163,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
@@ -128,7 +128,7 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.0572,
+        "prob": 0.0573,
         "raw_prob": 0.0193,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
@@ -267,7 +267,7 @@
       "date": "2023-11-03",
       "taiex_close": 16507.65,
       "risk_score": 40.8,
-      "event_probability": 0.028,
+      "event_probability": 0.0279,
       "is_live_tail": false
     },
     {
@@ -302,7 +302,7 @@
       "date": "2023-11-10",
       "taiex_close": 16682.67,
       "risk_score": 72.3,
-      "event_probability": 0.0512,
+      "event_probability": 0.0511,
       "is_live_tail": false
     },
     {
@@ -323,7 +323,7 @@
       "date": "2023-11-15",
       "taiex_close": 17128.78,
       "risk_score": 54.9,
-      "event_probability": 0.0368,
+      "event_probability": 0.0367,
       "is_live_tail": false
     },
     {
@@ -358,14 +358,14 @@
       "date": "2023-11-22",
       "taiex_close": 17310.26,
       "risk_score": 88.2,
-      "event_probability": 0.0839,
+      "event_probability": 0.0838,
       "is_live_tail": false
     },
     {
       "date": "2023-11-23",
       "taiex_close": 17294.55,
-      "risk_score": 81.6,
-      "event_probability": 0.0674,
+      "risk_score": 81.7,
+      "event_probability": 0.0673,
       "is_live_tail": false
     },
     {
@@ -379,7 +379,7 @@
       "date": "2023-11-27",
       "taiex_close": 17137.42,
       "risk_score": 63.9,
-      "event_probability": 0.0428,
+      "event_probability": 0.0427,
       "is_live_tail": false
     },
     {
@@ -421,7 +421,7 @@
       "date": "2023-12-05",
       "taiex_close": 17328.01,
       "risk_score": 61.6,
-      "event_probability": 0.0412,
+      "event_probability": 0.0411,
       "is_live_tail": false
     },
     {
@@ -442,7 +442,7 @@
       "date": "2023-12-08",
       "taiex_close": 17383.99,
       "risk_score": 80.2,
-      "event_probability": 0.0647,
+      "event_probability": 0.0646,
       "is_live_tail": false
     },
     {
@@ -456,7 +456,7 @@
       "date": "2023-12-12",
       "taiex_close": 17450.63,
       "risk_score": 60.6,
-      "event_probability": 0.0402,
+      "event_probability": 0.0401,
       "is_live_tail": false
     },
     {
@@ -484,14 +484,14 @@
       "date": "2023-12-18",
       "taiex_close": 17652.03,
       "risk_score": 88.6,
-      "event_probability": 0.0847,
+      "event_probability": 0.0846,
       "is_live_tail": false
     },
     {
       "date": "2023-12-19",
       "taiex_close": 17576.55,
       "risk_score": 91.4,
-      "event_probability": 0.0974,
+      "event_probability": 0.0973,
       "is_live_tail": false
     },
     {
@@ -505,7 +505,7 @@
       "date": "2023-12-21",
       "taiex_close": 17543.74,
       "risk_score": 91.4,
-      "event_probability": 0.0974,
+      "event_probability": 0.0973,
       "is_live_tail": false
     },
     {
@@ -525,7 +525,7 @@
     {
       "date": "2023-12-26",
       "taiex_close": 17751.73,
-      "risk_score": 66.4,
+      "risk_score": 66.3,
       "event_probability": 0.0448,
       "is_live_tail": false
     },
@@ -533,14 +533,14 @@
       "date": "2023-12-27",
       "taiex_close": 17891.5,
       "risk_score": 68.0,
-      "event_probability": 0.0468,
+      "event_probability": 0.0467,
       "is_live_tail": false
     },
     {
       "date": "2023-12-28",
       "taiex_close": 17910.37,
       "risk_score": 76.6,
-      "event_probability": 0.058,
+      "event_probability": 0.0579,
       "is_live_tail": false
     },
     {
@@ -589,7 +589,7 @@
       "date": "2024-01-09",
       "taiex_close": 17535.49,
       "risk_score": 73.7,
-      "event_probability": 0.0533,
+      "event_probability": 0.0532,
       "is_live_tail": false
     },
     {
@@ -638,7 +638,7 @@
       "date": "2024-01-18",
       "taiex_close": 17227.79,
       "risk_score": 59.5,
-      "event_probability": 0.0394,
+      "event_probability": 0.0393,
       "is_live_tail": false
     },
     {
@@ -721,7 +721,7 @@
     {
       "date": "2024-02-05",
       "taiex_close": 18096.07,
-      "risk_score": 37.6,
+      "risk_score": 37.5,
       "event_probability": 0.0272,
       "is_live_tail": false
     },
@@ -742,14 +742,14 @@
     {
       "date": "2024-02-19",
       "taiex_close": 18635.8,
-      "risk_score": 33.3,
+      "risk_score": 33.2,
       "event_probability": 0.0258,
       "is_live_tail": false
     },
     {
       "date": "2024-02-20",
       "taiex_close": 18753.16,
-      "risk_score": 33.3,
+      "risk_score": 33.2,
       "event_probability": 0.0258,
       "is_live_tail": false
     },
@@ -778,7 +778,7 @@
       "date": "2024-02-26",
       "taiex_close": 18948.05,
       "risk_score": 69.5,
-      "event_probability": 0.0481,
+      "event_probability": 0.048,
       "is_live_tail": false
     },
     {
@@ -833,7 +833,7 @@
     {
       "date": "2024-03-08",
       "taiex_close": 19785.32,
-      "risk_score": 66.6,
+      "risk_score": 66.5,
       "event_probability": 0.0451,
       "is_live_tail": false
     },
@@ -848,14 +848,14 @@
       "date": "2024-03-12",
       "taiex_close": 19914.55,
       "risk_score": 77.6,
-      "event_probability": 0.0596,
+      "event_probability": 0.0595,
       "is_live_tail": false
     },
     {
       "date": "2024-03-13",
       "taiex_close": 19928.51,
       "risk_score": 81.7,
-      "event_probability": 0.0675,
+      "event_probability": 0.0674,
       "is_live_tail": false
     },
     {
@@ -883,7 +883,7 @@
       "date": "2024-03-19",
       "taiex_close": 19857.2,
       "risk_score": 72.0,
-      "event_probability": 0.0509,
+      "event_probability": 0.0508,
       "is_live_tail": false
     },
     {
@@ -903,7 +903,7 @@
     {
       "date": "2024-03-22",
       "taiex_close": 20228.43,
-      "risk_score": 80.8,
+      "risk_score": 80.9,
       "event_probability": 0.0662,
       "is_live_tail": false
     },
@@ -932,7 +932,7 @@
       "date": "2024-03-28",
       "taiex_close": 20146.55,
       "risk_score": 76.7,
-      "event_probability": 0.0582,
+      "event_probability": 0.0581,
       "is_live_tail": false
     },
     {
@@ -960,7 +960,7 @@
       "date": "2024-04-03",
       "taiex_close": 20337.6,
       "risk_score": 65.1,
-      "event_probability": 0.0439,
+      "event_probability": 0.0438,
       "is_live_tail": false
     },
     {
@@ -1002,7 +1002,7 @@
       "date": "2024-04-15",
       "taiex_close": 20449.77,
       "risk_score": 89.8,
-      "event_probability": 0.0895,
+      "event_probability": 0.0894,
       "is_live_tail": false
     },
     {
@@ -1016,7 +1016,7 @@
       "date": "2024-04-17",
       "taiex_close": 20213.33,
       "risk_score": 82.5,
-      "event_probability": 0.0686,
+      "event_probability": 0.0685,
       "is_live_tail": false
     },
     {
@@ -1079,7 +1079,7 @@
       "date": "2024-04-30",
       "taiex_close": 20396.6,
       "risk_score": 61.5,
-      "event_probability": 0.0411,
+      "event_probability": 0.041,
       "is_live_tail": false
     },
     {
@@ -1121,7 +1121,7 @@
       "date": "2024-05-09",
       "taiex_close": 20560.77,
       "risk_score": 49.8,
-      "event_probability": 0.0335,
+      "event_probability": 0.0334,
       "is_live_tail": false
     },
     {
@@ -1135,21 +1135,21 @@
       "date": "2024-05-13",
       "taiex_close": 20857.71,
       "risk_score": 87.9,
-      "event_probability": 0.085,
+      "event_probability": 0.0849,
       "is_live_tail": false
     },
     {
       "date": "2024-05-14",
       "taiex_close": 20985.85,
       "risk_score": 73.6,
-      "event_probability": 0.0511,
+      "event_probability": 0.051,
       "is_live_tail": false
     },
     {
       "date": "2024-05-15",
       "taiex_close": 21147.21,
       "risk_score": 81.6,
-      "event_probability": 0.0663,
+      "event_probability": 0.0662,
       "is_live_tail": false
     },
     {
@@ -1162,7 +1162,7 @@
     {
       "date": "2024-05-17",
       "taiex_close": 21258.47,
-      "risk_score": 89.6,
+      "risk_score": 89.5,
       "event_probability": 0.0944,
       "is_live_tail": false
     },
@@ -1212,7 +1212,7 @@
       "date": "2024-05-28",
       "taiex_close": 21858.41,
       "risk_score": 65.9,
-      "event_probability": 0.0426,
+      "event_probability": 0.0425,
       "is_live_tail": false
     },
     {
@@ -1226,7 +1226,7 @@
       "date": "2024-05-30",
       "taiex_close": 21364.48,
       "risk_score": 62.9,
-      "event_probability": 0.0397,
+      "event_probability": 0.0396,
       "is_live_tail": false
     },
     {
@@ -1254,21 +1254,21 @@
       "date": "2024-06-05",
       "taiex_close": 21484.88,
       "risk_score": 61.8,
-      "event_probability": 0.0384,
+      "event_probability": 0.0383,
       "is_live_tail": false
     },
     {
       "date": "2024-06-06",
       "taiex_close": 21902.7,
       "risk_score": 66.4,
-      "event_probability": 0.0432,
+      "event_probability": 0.0431,
       "is_live_tail": false
     },
     {
       "date": "2024-06-07",
       "taiex_close": 21858.38,
       "risk_score": 39.2,
-      "event_probability": 0.0252,
+      "event_probability": 0.0251,
       "is_live_tail": false
     },
     {
@@ -1303,14 +1303,14 @@
       "date": "2024-06-17",
       "taiex_close": 22496.53,
       "risk_score": 79.1,
-      "event_probability": 0.061,
+      "event_probability": 0.0609,
       "is_live_tail": false
     },
     {
       "date": "2024-06-18",
       "taiex_close": 22757.43,
       "risk_score": 79.1,
-      "event_probability": 0.061,
+      "event_probability": 0.0609,
       "is_live_tail": false
     },
     {
@@ -1324,13 +1324,13 @@
       "date": "2024-06-20",
       "taiex_close": 23406.1,
       "risk_score": 79.0,
-      "event_probability": 0.0605,
+      "event_probability": 0.0604,
       "is_live_tail": false
     },
     {
       "date": "2024-06-21",
       "taiex_close": 23253.39,
-      "risk_score": 91.5,
+      "risk_score": 91.4,
       "event_probability": 0.1052,
       "is_live_tail": false
     },
@@ -1345,14 +1345,14 @@
       "date": "2024-06-25",
       "taiex_close": 22875.97,
       "risk_score": 88.8,
-      "event_probability": 0.0897,
+      "event_probability": 0.0896,
       "is_live_tail": false
     },
     {
       "date": "2024-06-26",
       "taiex_close": 22986.69,
       "risk_score": 88.8,
-      "event_probability": 0.0897,
+      "event_probability": 0.0896,
       "is_live_tail": false
     },
     {
@@ -1366,14 +1366,14 @@
       "date": "2024-06-28",
       "taiex_close": 23032.25,
       "risk_score": 93.9,
-      "event_probability": 0.1242,
+      "event_probability": 0.1241,
       "is_live_tail": false
     },
     {
       "date": "2024-07-01",
       "taiex_close": 23058.57,
       "risk_score": 95.2,
-      "event_probability": 0.1468,
+      "event_probability": 0.1467,
       "is_live_tail": false
     },
     {
@@ -1415,14 +1415,14 @@
       "date": "2024-07-09",
       "taiex_close": 23900.08,
       "risk_score": 95.4,
-      "event_probability": 0.1504,
+      "event_probability": 0.1503,
       "is_live_tail": false
     },
     {
       "date": "2024-07-10",
       "taiex_close": 24007.08,
       "risk_score": 95.2,
-      "event_probability": 0.147,
+      "event_probability": 0.1469,
       "is_live_tail": false
     },
     {
@@ -1435,7 +1435,7 @@
     {
       "date": "2024-07-12",
       "taiex_close": 23916.93,
-      "risk_score": 89.1,
+      "risk_score": 89.0,
       "event_probability": 0.0919,
       "is_live_tail": false
     },
@@ -1450,28 +1450,28 @@
       "date": "2024-07-16",
       "taiex_close": 23997.25,
       "risk_score": 88.9,
-      "event_probability": 0.09,
+      "event_probability": 0.0899,
       "is_live_tail": false
     },
     {
       "date": "2024-07-17",
       "taiex_close": 23769.82,
       "risk_score": 89.3,
-      "event_probability": 0.0925,
+      "event_probability": 0.0924,
       "is_live_tail": false
     },
     {
       "date": "2024-07-18",
       "taiex_close": 23398.47,
       "risk_score": 93.2,
-      "event_probability": 0.1186,
+      "event_probability": 0.1185,
       "is_live_tail": false
     },
     {
       "date": "2024-07-19",
       "taiex_close": 22869.26,
       "risk_score": 92.2,
-      "event_probability": 0.1084,
+      "event_probability": 0.1083,
       "is_live_tail": false
     },
     {
@@ -1492,7 +1492,7 @@
       "date": "2024-07-26",
       "taiex_close": 22119.21,
       "risk_score": 88.3,
-      "event_probability": 0.0869,
+      "event_probability": 0.0868,
       "is_live_tail": false
     },
     {
@@ -1513,7 +1513,7 @@
       "date": "2024-07-31",
       "taiex_close": 22199.35,
       "risk_score": 92.4,
-      "event_probability": 0.1101,
+      "event_probability": 0.11,
       "is_live_tail": false
     },
     {
@@ -1541,7 +1541,7 @@
       "date": "2024-08-06",
       "taiex_close": 20501.02,
       "risk_score": 99.7,
-      "event_probability": 0.3545,
+      "event_probability": 0.3546,
       "is_live_tail": false
     },
     {
@@ -1597,14 +1597,14 @@
       "date": "2024-08-16",
       "taiex_close": 22349.33,
       "risk_score": 95.6,
-      "event_probability": 0.1548,
+      "event_probability": 0.1547,
       "is_live_tail": false
     },
     {
       "date": "2024-08-19",
       "taiex_close": 22409.63,
       "risk_score": 95.8,
-      "event_probability": 0.1592,
+      "event_probability": 0.1591,
       "is_live_tail": false
     },
     {
@@ -1694,36 +1694,36 @@
     {
       "date": "2024-09-05",
       "taiex_close": 21187.71,
-      "risk_score": 89.1,
-      "event_probability": 0.0913,
+      "risk_score": 89.0,
+      "event_probability": 0.0912,
       "is_live_tail": false
     },
     {
       "date": "2024-09-06",
       "taiex_close": 21435.19,
       "risk_score": 87.3,
-      "event_probability": 0.0826,
+      "event_probability": 0.0825,
       "is_live_tail": false
     },
     {
       "date": "2024-09-09",
       "taiex_close": 21144.44,
       "risk_score": 92.8,
-      "event_probability": 0.1141,
+      "event_probability": 0.114,
       "is_live_tail": false
     },
     {
       "date": "2024-09-10",
       "taiex_close": 21064.08,
       "risk_score": 92.8,
-      "event_probability": 0.1141,
+      "event_probability": 0.114,
       "is_live_tail": false
     },
     {
       "date": "2024-09-11",
       "taiex_close": 21031.0,
       "risk_score": 91.3,
-      "event_probability": 0.1047,
+      "event_probability": 0.1046,
       "is_live_tail": false
     },
     {
@@ -1751,20 +1751,20 @@
       "date": "2024-09-18",
       "taiex_close": 21678.84,
       "risk_score": 93.6,
-      "event_probability": 0.1203,
+      "event_probability": 0.1202,
       "is_live_tail": false
     },
     {
       "date": "2024-09-19",
       "taiex_close": 22042.69,
       "risk_score": 86.5,
-      "event_probability": 0.0792,
+      "event_probability": 0.0791,
       "is_live_tail": false
     },
     {
       "date": "2024-09-20",
       "taiex_close": 22159.42,
-      "risk_score": 89.5,
+      "risk_score": 89.4,
       "event_probability": 0.0936,
       "is_live_tail": false
     },
@@ -1786,14 +1786,14 @@
       "date": "2024-09-25",
       "taiex_close": 22761.6,
       "risk_score": 79.5,
-      "event_probability": 0.0615,
+      "event_probability": 0.0614,
       "is_live_tail": false
     },
     {
       "date": "2024-09-26",
       "taiex_close": 22858.81,
       "risk_score": 59.8,
-      "event_probability": 0.0369,
+      "event_probability": 0.0368,
       "is_live_tail": false
     },
     {
@@ -1821,7 +1821,7 @@
       "date": "2024-10-04",
       "taiex_close": 22302.71,
       "risk_score": 94.4,
-      "event_probability": 0.1322,
+      "event_probability": 0.1321,
       "is_live_tail": false
     },
     {
@@ -1891,42 +1891,42 @@
       "date": "2024-10-21",
       "taiex_close": 23542.53,
       "risk_score": 48.2,
-      "event_probability": 0.0301,
+      "event_probability": 0.03,
       "is_live_tail": false
     },
     {
       "date": "2024-10-22",
       "taiex_close": 23535.43,
       "risk_score": 44.2,
-      "event_probability": 0.0281,
+      "event_probability": 0.028,
       "is_live_tail": false
     },
     {
       "date": "2024-10-23",
       "taiex_close": 23334.76,
       "risk_score": 54.4,
-      "event_probability": 0.0331,
+      "event_probability": 0.033,
       "is_live_tail": false
     },
     {
       "date": "2024-10-24",
       "taiex_close": 23192.52,
       "risk_score": 45.6,
-      "event_probability": 0.0288,
+      "event_probability": 0.0287,
       "is_live_tail": false
     },
     {
       "date": "2024-10-25",
       "taiex_close": 23348.45,
       "risk_score": 43.3,
-      "event_probability": 0.0273,
+      "event_probability": 0.0272,
       "is_live_tail": false
     },
     {
       "date": "2024-10-28",
       "taiex_close": 23198.07,
       "risk_score": 69.0,
-      "event_probability": 0.0461,
+      "event_probability": 0.046,
       "is_live_tail": false
     },
     {
@@ -1940,7 +1940,7 @@
       "date": "2024-10-30",
       "taiex_close": 22820.43,
       "risk_score": 64.4,
-      "event_probability": 0.0412,
+      "event_probability": 0.0411,
       "is_live_tail": false
     },
     {
@@ -1954,14 +1954,14 @@
       "date": "2024-11-04",
       "taiex_close": 22965.39,
       "risk_score": 50.2,
-      "event_probability": 0.0312,
+      "event_probability": 0.0311,
       "is_live_tail": false
     },
     {
       "date": "2024-11-05",
       "taiex_close": 23106.79,
       "risk_score": 76.8,
-      "event_probability": 0.0563,
+      "event_probability": 0.0562,
       "is_live_tail": false
     },
     {
@@ -1989,7 +1989,7 @@
       "date": "2024-11-11",
       "taiex_close": 23529.64,
       "risk_score": 52.1,
-      "event_probability": 0.032,
+      "event_probability": 0.0319,
       "is_live_tail": false
     },
     {
@@ -2003,7 +2003,7 @@
       "date": "2024-11-13",
       "taiex_close": 22860.23,
       "risk_score": 53.6,
-      "event_probability": 0.0303,
+      "event_probability": 0.0304,
       "is_live_tail": false
     },
     {
@@ -2045,14 +2045,14 @@
       "date": "2024-11-21",
       "taiex_close": 22555.66,
       "risk_score": 78.6,
-      "event_probability": 0.0694,
+      "event_probability": 0.0695,
       "is_live_tail": false
     },
     {
       "date": "2024-11-22",
       "taiex_close": 22904.32,
-      "risk_score": 63.5,
-      "event_probability": 0.0415,
+      "risk_score": 63.4,
+      "event_probability": 0.0416,
       "is_live_tail": false
     },
     {
@@ -2094,7 +2094,7 @@
       "date": "2024-12-02",
       "taiex_close": 22736.93,
       "risk_score": 66.3,
-      "event_probability": 0.0443,
+      "event_probability": 0.0444,
       "is_live_tail": false
     },
     {
@@ -2149,7 +2149,7 @@
     {
       "date": "2024-12-12",
       "taiex_close": 23046.8,
-      "risk_score": 63.4,
+      "risk_score": 63.3,
       "event_probability": 0.0412,
       "is_live_tail": false
     },
@@ -2177,7 +2177,7 @@
     {
       "date": "2024-12-18",
       "taiex_close": 23168.67,
-      "risk_score": 57.8,
+      "risk_score": 57.7,
       "event_probability": 0.0343,
       "is_live_tail": false
     },
@@ -2198,7 +2198,7 @@
     {
       "date": "2024-12-23",
       "taiex_close": 23104.54,
-      "risk_score": 58.0,
+      "risk_score": 57.9,
       "event_probability": 0.0345,
       "is_live_tail": false
     },
@@ -2255,21 +2255,21 @@
       "date": "2025-01-03",
       "taiex_close": 22908.3,
       "risk_score": 61.7,
-      "event_probability": 0.0394,
+      "event_probability": 0.0395,
       "is_live_tail": false
     },
     {
       "date": "2025-01-06",
       "taiex_close": 23547.71,
       "risk_score": 49.9,
-      "event_probability": 0.0273,
+      "event_probability": 0.0274,
       "is_live_tail": false
     },
     {
       "date": "2025-01-07",
       "taiex_close": 23651.27,
       "risk_score": 54.8,
-      "event_probability": 0.0314,
+      "event_probability": 0.0315,
       "is_live_tail": false
     },
     {
@@ -2282,7 +2282,7 @@
     {
       "date": "2025-01-09",
       "taiex_close": 23081.13,
-      "risk_score": 73.6,
+      "risk_score": 73.7,
       "event_probability": 0.0581,
       "is_live_tail": false
     },
@@ -2311,7 +2311,7 @@
       "date": "2025-01-15",
       "taiex_close": 22514.57,
       "risk_score": 76.3,
-      "event_probability": 0.0644,
+      "event_probability": 0.0645,
       "is_live_tail": false
     },
     {
@@ -2353,13 +2353,13 @@
       "date": "2025-02-03",
       "taiex_close": 22694.71,
       "risk_score": 75.5,
-      "event_probability": 0.0622,
+      "event_probability": 0.0623,
       "is_live_tail": false
     },
     {
       "date": "2025-02-04",
       "taiex_close": 22793.96,
-      "risk_score": 73.2,
+      "risk_score": 73.3,
       "event_probability": 0.0573,
       "is_live_tail": false
     },
@@ -2374,7 +2374,7 @@
       "date": "2025-02-06",
       "taiex_close": 23316.6,
       "risk_score": 79.9,
-      "event_probability": 0.0733,
+      "event_probability": 0.0734,
       "is_live_tail": false
     },
     {
@@ -2401,8 +2401,8 @@
     {
       "date": "2025-02-12",
       "taiex_close": 23289.75,
-      "risk_score": 68.2,
-      "event_probability": 0.0473,
+      "risk_score": 68.3,
+      "event_probability": 0.0474,
       "is_live_tail": false
     },
     {
@@ -2422,15 +2422,15 @@
     {
       "date": "2025-02-17",
       "taiex_close": 23505.33,
-      "risk_score": 75.2,
-      "event_probability": 0.062,
+      "risk_score": 75.3,
+      "event_probability": 0.0621,
       "is_live_tail": false
     },
     {
       "date": "2025-02-18",
       "taiex_close": 23666.11,
-      "risk_score": 75.2,
-      "event_probability": 0.062,
+      "risk_score": 75.3,
+      "event_probability": 0.0621,
       "is_live_tail": false
     },
     {
@@ -2562,7 +2562,7 @@
     {
       "date": "2025-03-18",
       "taiex_close": 22271.67,
-      "risk_score": 50.5,
+      "risk_score": 50.6,
       "event_probability": 0.0278,
       "is_live_tail": false
     },
@@ -2570,7 +2570,7 @@
       "date": "2025-03-19",
       "taiex_close": 21960.83,
       "risk_score": 79.2,
-      "event_probability": 0.0707,
+      "event_probability": 0.0708,
       "is_live_tail": false
     },
     {
@@ -2591,7 +2591,7 @@
       "date": "2025-03-24",
       "taiex_close": 22106.64,
       "risk_score": 66.9,
-      "event_probability": 0.0451,
+      "event_probability": 0.0452,
       "is_live_tail": false
     },
     {
@@ -2612,7 +2612,7 @@
       "date": "2025-03-27",
       "taiex_close": 21951.76,
       "risk_score": 90.2,
-      "event_probability": 0.1171,
+      "event_probability": 0.1172,
       "is_live_tail": false
     },
     {
@@ -2640,7 +2640,7 @@
       "date": "2025-04-02",
       "taiex_close": 21298.22,
       "risk_score": 91.1,
-      "event_probability": 0.1229,
+      "event_probability": 0.123,
       "is_live_tail": false
     },
     {
@@ -2661,41 +2661,41 @@
       "date": "2025-04-09",
       "taiex_close": 17391.76,
       "risk_score": 59.4,
-      "event_probability": 0.0365,
+      "event_probability": 0.0366,
       "is_live_tail": false
     },
     {
       "date": "2025-04-10",
       "taiex_close": 19000.03,
-      "risk_score": 63.4,
+      "risk_score": 63.3,
       "event_probability": 0.0413,
       "is_live_tail": false
     },
     {
       "date": "2025-04-11",
       "taiex_close": 19528.77,
-      "risk_score": 63.1,
+      "risk_score": 63.0,
       "event_probability": 0.041,
       "is_live_tail": false
     },
     {
       "date": "2025-04-14",
       "taiex_close": 19513.09,
-      "risk_score": 63.5,
+      "risk_score": 63.4,
       "event_probability": 0.0415,
       "is_live_tail": false
     },
     {
       "date": "2025-04-15",
       "taiex_close": 19857.67,
-      "risk_score": 61.9,
+      "risk_score": 62.0,
       "event_probability": 0.0396,
       "is_live_tail": false
     },
     {
       "date": "2025-04-16",
       "taiex_close": 19468.0,
-      "risk_score": 61.9,
+      "risk_score": 62.0,
       "event_probability": 0.0396,
       "is_live_tail": false
     },
@@ -2709,14 +2709,14 @@
     {
       "date": "2025-04-18",
       "taiex_close": 19395.03,
-      "risk_score": 61.9,
+      "risk_score": 62.0,
       "event_probability": 0.0396,
       "is_live_tail": false
     },
     {
       "date": "2025-04-21",
       "taiex_close": 19106.2,
-      "risk_score": 61.9,
+      "risk_score": 62.0,
       "event_probability": 0.0396,
       "is_live_tail": false
     },
@@ -2744,7 +2744,7 @@
     {
       "date": "2025-04-25",
       "taiex_close": 19872.73,
-      "risk_score": 75.0,
+      "risk_score": 75.1,
       "event_probability": 0.0616,
       "is_live_tail": false
     },
@@ -2758,14 +2758,14 @@
     {
       "date": "2025-04-29",
       "taiex_close": 20232.63,
-      "risk_score": 57.7,
+      "risk_score": 57.6,
       "event_probability": 0.0341,
       "is_live_tail": false
     },
     {
       "date": "2025-04-30",
       "taiex_close": 20235.03,
-      "risk_score": 57.7,
+      "risk_score": 57.6,
       "event_probability": 0.0341,
       "is_live_tail": false
     },
@@ -2836,20 +2836,20 @@
       "date": "2025-05-15",
       "taiex_close": 21730.25,
       "risk_score": 33.8,
-      "event_probability": 0.0189,
+      "event_probability": 0.019,
       "is_live_tail": false
     },
     {
       "date": "2025-05-16",
       "taiex_close": 21843.69,
       "risk_score": 33.8,
-      "event_probability": 0.0189,
+      "event_probability": 0.019,
       "is_live_tail": false
     },
     {
       "date": "2025-05-19",
       "taiex_close": 21523.83,
-      "risk_score": 44.4,
+      "risk_score": 44.5,
       "event_probability": 0.0244,
       "is_live_tail": false
     },
@@ -2920,7 +2920,7 @@
       "date": "2025-06-03",
       "taiex_close": 21126.93,
       "risk_score": 66.3,
-      "event_probability": 0.0486,
+      "event_probability": 0.0485,
       "is_live_tail": false
     },
     {
@@ -2961,7 +2961,7 @@
     {
       "date": "2025-06-11",
       "taiex_close": 22470.1,
-      "risk_score": 58.1,
+      "risk_score": 58.0,
       "event_probability": 0.0375,
       "is_live_tail": false
     },
@@ -3004,7 +3004,7 @@
       "date": "2025-06-19",
       "taiex_close": 22003.5,
       "risk_score": 89.9,
-      "event_probability": 0.1261,
+      "event_probability": 0.126,
       "is_live_tail": false
     },
     {
@@ -3024,7 +3024,7 @@
     {
       "date": "2025-06-24",
       "taiex_close": 22188.76,
-      "risk_score": 71.4,
+      "risk_score": 71.3,
       "event_probability": 0.0562,
       "is_live_tail": false
     },
@@ -3045,7 +3045,7 @@
     {
       "date": "2025-06-27",
       "taiex_close": 22580.08,
-      "risk_score": 87.8,
+      "risk_score": 87.7,
       "event_probability": 0.1142,
       "is_live_tail": false
     },
@@ -3095,7 +3095,7 @@
       "date": "2025-07-08",
       "taiex_close": 22362.27,
       "risk_score": 95.4,
-      "event_probability": 0.1944,
+      "event_probability": 0.1943,
       "is_live_tail": false
     },
     {
@@ -3129,7 +3129,7 @@
     {
       "date": "2025-07-15",
       "taiex_close": 22835.94,
-      "risk_score": 80.8,
+      "risk_score": 80.9,
       "event_probability": 0.0812,
       "is_live_tail": false
     },
@@ -3318,7 +3318,7 @@
     {
       "date": "2025-08-21",
       "taiex_close": 23962.13,
-      "risk_score": 58.9,
+      "risk_score": 58.8,
       "event_probability": 0.0384,
       "is_live_tail": false
     },
@@ -3360,7 +3360,7 @@
     {
       "date": "2025-08-29",
       "taiex_close": 24233.1,
-      "risk_score": 45.0,
+      "risk_score": 44.9,
       "event_probability": 0.0264,
       "is_live_tail": false
     },
@@ -3395,14 +3395,14 @@
     {
       "date": "2025-09-05",
       "taiex_close": 24494.58,
-      "risk_score": 56.0,
+      "risk_score": 55.9,
       "event_probability": 0.0349,
       "is_live_tail": false
     },
     {
       "date": "2025-09-08",
       "taiex_close": 24547.38,
-      "risk_score": 56.9,
+      "risk_score": 56.8,
       "event_probability": 0.0363,
       "is_live_tail": false
     },
@@ -3416,7 +3416,7 @@
     {
       "date": "2025-09-10",
       "taiex_close": 25192.59,
-      "risk_score": 58.5,
+      "risk_score": 58.4,
       "event_probability": 0.0379,
       "is_live_tail": false
     },
@@ -3556,7 +3556,7 @@
     {
       "date": "2025-10-13",
       "taiex_close": 26923.42,
-      "risk_score": 85.1,
+      "risk_score": 85.0,
       "event_probability": 0.0994,
       "is_live_tail": false
     },
@@ -3564,7 +3564,7 @@
       "date": "2025-10-14",
       "taiex_close": 26793.15,
       "risk_score": 75.7,
-      "event_probability": 0.0642,
+      "event_probability": 0.0641,
       "is_live_tail": false
     },
     {
@@ -3584,7 +3584,7 @@
     {
       "date": "2025-10-17",
       "taiex_close": 27302.37,
-      "risk_score": 67.0,
+      "risk_score": 66.9,
       "event_probability": 0.0498,
       "is_live_tail": false
     },
@@ -3668,7 +3668,7 @@
     {
       "date": "2025-11-05",
       "taiex_close": 27717.06,
-      "risk_score": 85.7,
+      "risk_score": 85.6,
       "event_probability": 0.1021,
       "is_live_tail": false
     },
@@ -3676,7 +3676,7 @@
       "date": "2025-11-06",
       "taiex_close": 27899.45,
       "risk_score": 90.8,
-      "event_probability": 0.1334,
+      "event_probability": 0.1333,
       "is_live_tail": false
     },
     {
@@ -3724,22 +3724,22 @@
     {
       "date": "2025-11-17",
       "taiex_close": 27447.31,
-      "risk_score": 71.3,
+      "risk_score": 71.2,
       "event_probability": 0.056,
       "is_live_tail": false
     },
     {
       "date": "2025-11-18",
       "taiex_close": 26756.12,
-      "risk_score": 96.7,
-      "event_probability": 0.2372,
+      "risk_score": 96.6,
+      "event_probability": 0.2371,
       "is_live_tail": false
     },
     {
       "date": "2025-11-19",
       "taiex_close": 26580.12,
       "risk_score": 93.0,
-      "event_probability": 0.1527,
+      "event_probability": 0.1526,
       "is_live_tail": false
     },
     {
@@ -3752,7 +3752,7 @@
     {
       "date": "2025-11-21",
       "taiex_close": 26434.94,
-      "risk_score": 98.3,
+      "risk_score": 98.2,
       "event_probability": 0.3048,
       "is_live_tail": false
     },
@@ -3773,7 +3773,7 @@
     {
       "date": "2025-11-26",
       "taiex_close": 27409.54,
-      "risk_score": 64.0,
+      "risk_score": 64.1,
       "event_probability": 0.0432,
       "is_live_tail": false
     },
@@ -3781,7 +3781,7 @@
       "date": "2025-11-27",
       "taiex_close": 27554.53,
       "risk_score": 68.7,
-      "event_probability": 0.049,
+      "event_probability": 0.0491,
       "is_live_tail": false
     },
     {
@@ -3808,8 +3808,8 @@
     {
       "date": "2025-12-03",
       "taiex_close": 27793.04,
-      "risk_score": 59.5,
-      "event_probability": 0.0381,
+      "risk_score": 59.6,
+      "event_probability": 0.0382,
       "is_live_tail": false
     },
     {
@@ -3857,7 +3857,7 @@
     {
       "date": "2025-12-12",
       "taiex_close": 28198.02,
-      "risk_score": 63.8,
+      "risk_score": 63.9,
       "event_probability": 0.0428,
       "is_live_tail": false
     },
@@ -3878,8 +3878,8 @@
     {
       "date": "2025-12-17",
       "taiex_close": 27525.17,
-      "risk_score": 74.6,
-      "event_probability": 0.0603,
+      "risk_score": 74.5,
+      "event_probability": 0.0604,
       "is_live_tail": false
     },
     {
@@ -3920,7 +3920,7 @@
     {
       "date": "2025-12-26",
       "taiex_close": 28556.02,
-      "risk_score": 55.6,
+      "risk_score": 55.7,
       "event_probability": 0.034,
       "is_live_tail": false
     },
@@ -3948,7 +3948,7 @@
     {
       "date": "2026-01-02",
       "taiex_close": 29349.81,
-      "risk_score": 41.1,
+      "risk_score": 41.2,
       "event_probability": 0.0234,
       "is_live_tail": false
     },
@@ -3963,7 +3963,7 @@
       "date": "2026-01-06",
       "taiex_close": 30576.3,
       "risk_score": 92.9,
-      "event_probability": 0.1414,
+      "event_probability": 0.1415,
       "is_live_tail": false
     },
     {
@@ -3997,7 +3997,7 @@
     {
       "date": "2026-01-13",
       "taiex_close": 30707.22,
-      "risk_score": 86.7,
+      "risk_score": 86.8,
       "event_probability": 0.1016,
       "is_live_tail": false
     },
@@ -4040,7 +4040,7 @@
       "date": "2026-01-21",
       "taiex_close": 31246.37,
       "risk_score": 81.8,
-      "event_probability": 0.0789,
+      "event_probability": 0.079,
       "is_live_tail": false
     },
     {
@@ -4054,7 +4054,7 @@
       "date": "2026-01-23",
       "taiex_close": 31961.51,
       "risk_score": 69.8,
-      "event_probability": 0.0509,
+      "event_probability": 0.051,
       "is_live_tail": false
     },
     {
@@ -4067,7 +4067,7 @@
     {
       "date": "2026-01-27",
       "taiex_close": 32317.92,
-      "risk_score": 81.7,
+      "risk_score": 81.8,
       "event_probability": 0.0787,
       "is_live_tail": false
     },
@@ -4088,7 +4088,7 @@
     {
       "date": "2026-01-30",
       "taiex_close": 32063.75,
-      "risk_score": 81.8,
+      "risk_score": 81.9,
       "event_probability": 0.0792,
       "is_live_tail": false
     },
@@ -4117,7 +4117,7 @@
       "date": "2026-02-05",
       "taiex_close": 31801.27,
       "risk_score": 78.2,
-      "event_probability": 0.0691,
+      "event_probability": 0.0692,
       "is_live_tail": false
     },
     {
@@ -4130,14 +4130,14 @@
     {
       "date": "2026-02-09",
       "taiex_close": 32404.62,
-      "risk_score": 66.6,
+      "risk_score": 66.7,
       "event_probability": 0.0463,
       "is_live_tail": false
     },
     {
       "date": "2026-02-10",
       "taiex_close": 33072.97,
-      "risk_score": 58.2,
+      "risk_score": 58.3,
       "event_probability": 0.0364,
       "is_live_tail": false
     },
@@ -4145,7 +4145,7 @@
       "date": "2026-02-11",
       "taiex_close": 33605.71,
       "risk_score": 72.0,
-      "event_probability": 0.0551,
+      "event_probability": 0.0552,
       "is_live_tail": false
     },
     {
@@ -4159,20 +4159,20 @@
       "date": "2026-02-24",
       "taiex_close": 34700.82,
       "risk_score": 74.7,
-      "event_probability": 0.0607,
+      "event_probability": 0.0608,
       "is_live_tail": false
     },
     {
       "date": "2026-02-25",
       "taiex_close": 35413.07,
-      "risk_score": 95.0,
+      "risk_score": 94.9,
       "event_probability": 0.1722,
       "is_live_tail": false
     },
     {
       "date": "2026-02-26",
       "taiex_close": 35414.49,
-      "risk_score": 98.2,
+      "risk_score": 98.1,
       "event_probability": 0.2928,
       "is_live_tail": false
     },
@@ -4194,14 +4194,14 @@
       "date": "2026-03-04",
       "taiex_close": 32828.88,
       "risk_score": 93.1,
-      "event_probability": 0.1432,
+      "event_probability": 0.1433,
       "is_live_tail": false
     },
     {
       "date": "2026-03-05",
       "taiex_close": 33672.94,
       "risk_score": 94.2,
-      "event_probability": 0.1606,
+      "event_probability": 0.1607,
       "is_live_tail": false
     },
     {
@@ -4277,7 +4277,7 @@
     {
       "date": "2026-03-20",
       "taiex_close": 33543.88,
-      "risk_score": 63.8,
+      "risk_score": 64.0,
       "event_probability": 0.043,
       "is_live_tail": false
     },
@@ -4298,8 +4298,8 @@
     {
       "date": "2026-03-25",
       "taiex_close": 33439.11,
-      "risk_score": 81.8,
-      "event_probability": 0.0793,
+      "risk_score": 81.9,
+      "event_probability": 0.0794,
       "is_live_tail": false
     },
     {
@@ -4326,7 +4326,7 @@
     {
       "date": "2026-03-31",
       "taiex_close": 31722.99,
-      "risk_score": 81.1,
+      "risk_score": 81.2,
       "event_probability": 0.0769,
       "is_live_tail": false
     },
@@ -4361,14 +4361,14 @@
     {
       "date": "2026-04-09",
       "taiex_close": 34861.16,
-      "risk_score": 42.6,
+      "risk_score": 42.7,
       "event_probability": 0.0241,
       "is_live_tail": false
     },
     {
       "date": "2026-04-10",
       "taiex_close": 35417.83,
-      "risk_score": 41.2,
+      "risk_score": 41.3,
       "event_probability": 0.0234,
       "is_live_tail": false
     },
@@ -4403,14 +4403,14 @@
     {
       "date": "2026-04-17",
       "taiex_close": 36804.34,
-      "risk_score": 57.3,
+      "risk_score": 57.4,
       "event_probability": 0.0354,
       "is_live_tail": false
     },
     {
       "date": "2026-04-20",
       "taiex_close": 36958.8,
-      "risk_score": 68.4,
+      "risk_score": 68.5,
       "event_probability": 0.0487,
       "is_live_tail": false
     },
@@ -4438,7 +4438,7 @@
     {
       "date": "2026-04-24",
       "taiex_close": 38932.4,
-      "risk_score": 61.9,
+      "risk_score": 62.0,
       "event_probability": 0.0411,
       "is_live_tail": false
     },
@@ -4446,7 +4446,7 @@
       "date": "2026-04-27",
       "taiex_close": 39616.63,
       "risk_score": 78.9,
-      "event_probability": 0.0713,
+      "event_probability": 0.0714,
       "is_live_tail": false
     },
     {
@@ -4466,7 +4466,7 @@
     {
       "date": "2026-04-30",
       "taiex_close": 38926.63,
-      "risk_score": 69.8,
+      "risk_score": 69.9,
       "event_probability": 0.0514,
       "is_live_tail": false
     },
@@ -4502,7 +4502,7 @@
       "date": "2026-05-08",
       "taiex_close": 41603.94,
       "risk_score": 97.6,
-      "event_probability": 0.2567,
+      "event_probability": 0.2566,
       "is_live_tail": false
     },
     {
@@ -4530,14 +4530,14 @@
       "date": "2026-05-14",
       "taiex_close": 41751.75,
       "risk_score": 93.2,
-      "event_probability": 0.1455,
+      "event_probability": 0.1456,
       "is_live_tail": false
     },
     {
       "date": "2026-05-15",
       "taiex_close": 41172.36,
       "risk_score": 92.0,
-      "event_probability": 0.1336,
+      "event_probability": 0.1337,
       "is_live_tail": false
     },
     {
@@ -4621,14 +4621,14 @@
       "date": "2026-06-02",
       "taiex_close": 45557.31,
       "risk_score": 99.7,
-      "event_probability": 0.4769,
+      "event_probability": 0.4768,
       "is_live_tail": false
     },
     {
       "date": "2026-06-03",
       "taiex_close": 46459.16,
       "risk_score": 98.4,
-      "event_probability": 0.2719,
+      "event_probability": 0.2718,
       "is_live_tail": false
     },
     {
@@ -4691,7 +4691,7 @@
       "date": "2026-06-16",
       "taiex_close": 45809.19,
       "risk_score": 75.7,
-      "event_probability": 0.0607,
+      "event_probability": 0.0608,
       "is_live_tail": false
     },
     {
@@ -4774,7 +4774,7 @@
     {
       "date": "2026-07-03",
       "taiex_close": 46780.62,
-      "risk_score": 92.9,
+      "risk_score": 92.8,
       "event_probability": 0.1359,
       "is_live_tail": false
     },
@@ -4817,7 +4817,7 @@
       "date": "2026-07-14",
       "taiex_close": 44737.95,
       "risk_score": 67.6,
-      "event_probability": 0.0439,
+      "event_probability": 0.044,
       "is_live_tail": false
     },
     {
@@ -5033,7 +5033,7 @@
     {
       "date": "2026-08-26",
       "taiex_close": 45832.62,
-      "risk_score": 46.0,
+      "risk_score": 46.1,
       "event_probability": 0.0244,
       "is_live_tail": false
     },
@@ -5159,7 +5159,7 @@
     {
       "date": "2026-09-21",
       "taiex_close": 47718.84,
-      "risk_score": 44.9,
+      "risk_score": 45.0,
       "event_probability": 0.0237,
       "is_live_tail": false
     },
@@ -5236,7 +5236,7 @@
     {
       "date": "2026-10-08",
       "taiex_close": 49313.44,
-      "risk_score": 45.9,
+      "risk_score": 46.0,
       "event_probability": 0.0243,
       "is_live_tail": false
     },
@@ -5349,7 +5349,7 @@
       "date": "2026-11-04",
       "taiex_close": 42948.91,
       "risk_score": 99.3,
-      "event_probability": 0.4195,
+      "event_probability": 0.4194,
       "is_live_tail": false
     },
     {
@@ -5384,7 +5384,7 @@
       "date": "2026-11-11",
       "taiex_close": 44257.15,
       "risk_score": 93.8,
-      "event_probability": 0.2006,
+      "event_probability": 0.2005,
       "is_live_tail": true
     },
     {
@@ -5398,14 +5398,14 @@
       "date": "2026-11-13",
       "taiex_close": 43675.12,
       "risk_score": 89.4,
-      "event_probability": 0.1482,
+      "event_probability": 0.1481,
       "is_live_tail": true
     },
     {
       "date": "2026-11-16",
       "taiex_close": 41040.08,
       "risk_score": 89.4,
-      "event_probability": 0.1491,
+      "event_probability": 0.149,
       "is_live_tail": true
     },
     {
@@ -5561,11 +5561,11 @@
     "oos_alert_rate": 0.3102,
     "precision": 0.1009,
     "recall": 0.4459,
-    "pr_auc": 0.1246,
+    "pr_auc": 0.1248,
     "brier_score": 0.0655,
     "raw_brier_score": 0.0666,
     "naive_brier_score": 0.0653,
-    "brier_skill_score": -0.0032,
+    "brier_skill_score": -0.0031,
     "calibrated": true,
     "calibration_folds_applied": 15,
     "calibration_folds_fallback": 2,
@@ -5622,7 +5622,7 @@
     "selected_feature_set": "full_23",
     "selected_model": "hist_gbdt",
     "guardrail_passed": false,
-    "selection_reason": "經 17/21/23 特徵消融比較，最佳研究配置為 full_23（23 特徵）+ hist_gbdt：PR-AUC 0.1246、Brier 0.0655（常數基準 0.0653，BSS -0.0032）、誤報天數 524（亮燈率 31.0%）；選型護欄：未通過（research_only）。",
+    "selection_reason": "經 17/21/23 特徵消融比較，最佳研究配置為 full_23（23 特徵）+ hist_gbdt：PR-AUC 0.1248、Brier 0.0655（常數基準 0.0653，BSS -0.0031）、誤報天數 524（亮燈率 31.0%）；選型護欄：未通過（research_only）。",
     "comparison_table": {
       "logistic_l2": {
         "pr_auc": 0.1176,
@@ -5641,11 +5641,11 @@
         "passes_guardrail": false
       },
       "hist_gbdt": {
-        "pr_auc": 0.1246,
+        "pr_auc": 0.1248,
         "brier_score": 0.0655,
         "raw_brier_score": 0.0666,
         "naive_brier_score": 0.0653,
-        "brier_skill_score": -0.0032,
+        "brier_skill_score": -0.0031,
         "event_capture_rate": 0.8889,
         "false_alert_days": 524,
         "oos_alert_rate": 0.3102,
@@ -5687,11 +5687,11 @@
         "brier_score": 0.0671,
         "raw_brier_score": 0.0683,
         "naive_brier_score": 0.0653,
-        "brier_skill_score": -0.0285,
+        "brier_skill_score": -0.0284,
         "event_capture_rate": 0.6667,
-        "false_alert_days": 338,
-        "oos_alert_rate": 0.1978,
-        "precision": 0.0911,
+        "false_alert_days": 335,
+        "oos_alert_rate": 0.1964,
+        "precision": 0.0918,
         "recall": 0.2568,
         "oos_days": 2108,
         "beats_naive_brier": false,
@@ -5759,11 +5759,11 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1246,
+        "pr_auc": 0.1248,
         "brier_score": 0.0655,
         "raw_brier_score": 0.0666,
         "naive_brier_score": 0.0653,
-        "brier_skill_score": -0.0032,
+        "brier_skill_score": -0.0031,
         "event_capture_rate": 0.8889,
         "false_alert_days": 524,
         "oos_alert_rate": 0.3102,
@@ -5779,11 +5779,11 @@
       "feature_set": "full_23",
       "feature_count": 23,
       "model_type": "hist_gbdt",
-      "pr_auc": 0.1246,
+      "pr_auc": 0.1248,
       "brier_score": 0.0655,
       "raw_brier_score": 0.0666,
       "naive_brier_score": 0.0653,
-      "brier_skill_score": -0.0032,
+      "brier_skill_score": -0.0031,
       "event_capture_rate": 0.8889,
       "false_alert_days": 524,
       "oos_alert_rate": 0.3102,
@@ -5954,15 +5954,15 @@
       "execution_price_basis": "T+1_open"
     },
     "AI_Risk_Radar": {
-      "cagr_pct": 5.4,
+      "cagr_pct": 5.42,
       "max_drawdown_pct": -32.33,
       "sharpe": 0.46,
       "total_turnover": 58.1,
-      "avg_exposure_pct": 60.5,
+      "avg_exposure_pct": 60.6,
       "execution_price_basis": "T+1_open"
     },
     "AI_MA60_Hybrid": {
-      "cagr_pct": 8.09,
+      "cagr_pct": 8.11,
       "max_drawdown_pct": -26.96,
       "sharpe": 0.7,
       "total_turnover": 79.2,
@@ -5975,7 +5975,7 @@
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
     "as_of_date": "2026-12-04",
     "prev_date": "2026-12-03",
-    "generated_at": "2026-12-09 03:11:22 CST",
+    "generated_at": "2026-12-10 03:28:38 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 37,
     "published_etfs_count": 0,
@@ -5991,7 +5991,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 03:10:08",
+          "updated_at": "2026-12-10 03:27:34",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": 56735
         },
@@ -6008,7 +6008,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 03:10:08",
+          "updated_at": "2026-12-10 03:27:34",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -2643
         },
@@ -6025,7 +6025,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 03:10:08",
+          "updated_at": "2026-12-10 03:27:34",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -8781
         },
@@ -6143,11 +6143,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "高風險警戒",
-    "prev_risk_score": 62.2,
+    "prev_risk_score": 60.8,
     "current_risk_level": "高風險警戒",
     "current_risk_score": 60.8,
-    "score_delta": -1.4,
+    "score_delta": 0.0,
     "level_changed": false,
-    "message": "風險等級維持 高風險警戒（分數 60.8（較前次 -1.4））。"
+    "message": "風險等級維持 高風險警戒（分數 60.8（較前次 +0.0））。"
   }
 }
