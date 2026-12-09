@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-08T18:53:40.103140+00:00",
+  "generated_at_utc": "2026-12-09T00:15:45.554705+00:00",
   "latest_data_date": "2026-12-07",
   "oos_evaluation_end_date": "2026-11-09",
   "final_model_train_end_date": "2026-11-09",
@@ -5975,7 +5975,7 @@
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
     "as_of_date": "2026-12-04",
     "prev_date": "2026-12-03",
-    "generated_at": "2026-12-09 01:13:11 CST",
+    "generated_at": "2026-12-09 03:11:22 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 37,
     "published_etfs_count": 0,
@@ -5991,7 +5991,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 01:12:02",
+          "updated_at": "2026-12-09 03:10:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": 56735
         },
@@ -6008,7 +6008,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 01:12:02",
+          "updated_at": "2026-12-09 03:10:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -2643
         },
@@ -6025,7 +6025,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-09 01:12:02",
+          "updated_at": "2026-12-09 03:10:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -8781
         },
@@ -6142,12 +6142,12 @@
     "note": "美股與匯率特徵採前一個已結束美股交易日對齊；台股籌碼特徵為 T 日盤後公布（tw_post_close_t），策略回測改採 T+1 開盤價執行換倉以反映隔夜跳空。"
   },
   "latest_alert_transition": {
-    "prev_risk_level": "高風險警戒",
-    "prev_risk_score": 60.8,
+    "prev_risk_level": "中性偏謹慎",
+    "prev_risk_score": 52.9,
     "current_risk_level": "中性偏謹慎",
     "current_risk_score": 52.9,
-    "score_delta": -7.9,
-    "level_changed": true,
-    "message": "風險等級跨階變動：高風險警戒 → 中性偏謹慎，風險分數由 60.8 變動至 52.9（-7.9）。"
+    "score_delta": 0.0,
+    "level_changed": false,
+    "message": "風險等級維持 中性偏謹慎（分數 52.9（較前次 +0.0））。"
   }
 }
