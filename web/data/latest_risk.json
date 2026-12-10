@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-hist_gbdt-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-10T19:17:20.787156+00:00",
+  "generated_at_utc": "2026-12-10T23:15:19.797317+00:00",
   "latest_data_date": "2026-12-09",
   "oos_evaluation_end_date": "2026-11-11",
   "final_model_train_end_date": "2026-11-11",
@@ -5721,7 +5721,7 @@
         "feature_set": "core_plus_spot_margin_21",
         "feature_count": 21,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1141,
+        "pr_auc": 0.1142,
         "brier_score": 0.0663,
         "raw_brier_score": 0.0677,
         "naive_brier_score": 0.0657,
@@ -5824,7 +5824,7 @@
         "feature_set": "core_17",
         "feature_count": 17,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.0966,
+        "pr_auc": 0.0967,
         "brier_score": 0.0749,
         "raw_brier_score": 0.0762,
         "naive_brier_score": 0.0733,
@@ -5975,7 +5975,7 @@
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
     "as_of_date": "2026-12-04",
     "prev_date": "2026-12-03",
-    "generated_at": "2026-12-10 05:52:49 CST",
+    "generated_at": "2026-12-11 05:23:25 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 37,
     "published_etfs_count": 0,
@@ -5991,7 +5991,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-10 05:51:32",
+          "updated_at": "2026-12-11 05:22:20",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": 56735
         },
@@ -6008,7 +6008,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-10 05:51:32",
+          "updated_at": "2026-12-11 05:22:20",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -2643
         },
@@ -6025,7 +6025,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-10 05:51:32",
+          "updated_at": "2026-12-11 05:22:20",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -8781
         },
@@ -6142,12 +6142,12 @@
     "note": "美股與匯率特徵採前一個已結束美股交易日對齊；台股籌碼特徵為 T 日盤後公布（tw_post_close_t），策略回測改採 T+1 開盤價執行換倉以反映隔夜跳空。"
   },
   "latest_alert_transition": {
-    "prev_risk_level": "極端風險",
-    "prev_risk_score": 98.7,
+    "prev_risk_level": "高風險警戒",
+    "prev_risk_score": 62.2,
     "current_risk_level": "高風險警戒",
     "current_risk_score": 62.2,
-    "score_delta": -36.5,
-    "level_changed": true,
-    "message": "風險等級跨階變動：極端風險 → 高風險警戒，風險分數由 98.7 變動至 62.2（-36.5）。"
+    "score_delta": 0.0,
+    "level_changed": false,
+    "message": "風險等級維持 高風險警戒（分數 62.2（較前次 +0.0））。"
   }
 }
