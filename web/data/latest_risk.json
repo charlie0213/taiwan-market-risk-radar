@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-11T20:31:02.180125+00:00",
+  "generated_at_utc": "2026-12-11T23:48:29.748937+00:00",
   "latest_data_date": "2026-12-10",
   "oos_evaluation_end_date": "2026-11-12",
   "final_model_train_end_date": "2026-11-12",
@@ -5975,7 +5975,7 @@
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
     "as_of_date": "2026-12-04",
     "prev_date": "2026-12-03",
-    "generated_at": "2026-12-11 07:39:14 CST",
+    "generated_at": "2026-12-12 06:27:15 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 37,
     "published_etfs_count": 0,
@@ -5991,7 +5991,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-11 07:38:09",
+          "updated_at": "2026-12-12 06:26:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": 56735
         },
@@ -6008,7 +6008,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-11 07:38:09",
+          "updated_at": "2026-12-12 06:26:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -2643
         },
@@ -6025,7 +6025,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-11 07:38:09",
+          "updated_at": "2026-12-12 06:26:08",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -8781
         },
