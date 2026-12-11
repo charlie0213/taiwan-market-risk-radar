@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-11T16:21:46.545867+00:00",
+  "generated_at_utc": "2026-12-11T20:31:02.180125+00:00",
   "latest_data_date": "2026-12-10",
   "oos_evaluation_end_date": "2026-11-12",
   "final_model_train_end_date": "2026-11-12",
@@ -5641,7 +5641,7 @@
         "passes_guardrail": false
       },
       "hist_gbdt": {
-        "pr_auc": 0.1248,
+        "pr_auc": 0.1249,
         "brier_score": 0.0663,
         "raw_brier_score": 0.0674,
         "naive_brier_score": 0.066,
@@ -5759,7 +5759,7 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1248,
+        "pr_auc": 0.1249,
         "brier_score": 0.0663,
         "raw_brier_score": 0.0674,
         "naive_brier_score": 0.066,
@@ -5862,7 +5862,7 @@
         "feature_set": "core_plus_spot_margin_21",
         "feature_count": 21,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1321,
+        "pr_auc": 0.132,
         "brier_score": 0.074,
         "raw_brier_score": 0.0755,
         "naive_brier_score": 0.0739,
@@ -5900,7 +5900,7 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1378,
+        "pr_auc": 0.1379,
         "brier_score": 0.0736,
         "raw_brier_score": 0.0753,
         "naive_brier_score": 0.0739,
@@ -5920,7 +5920,7 @@
       "feature_set": "full_23",
       "feature_count": 23,
       "model_type": "hist_gbdt",
-      "pr_auc": 0.1378,
+      "pr_auc": 0.1379,
       "brier_score": 0.0736,
       "raw_brier_score": 0.0753,
       "naive_brier_score": 0.0739,
@@ -6143,11 +6143,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 99.8,
+    "prev_risk_score": 98.6,
     "current_risk_level": "極端風險",
     "current_risk_score": 98.6,
-    "score_delta": -1.2,
+    "score_delta": 0.0,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 98.6（較前次 -1.2））。"
+    "message": "風險等級維持 極端風險（分數 98.6（較前次 +0.0））。"
   }
 }
