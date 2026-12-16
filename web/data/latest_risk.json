@@ -1,25 +1,25 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-16T02:30:45.812954+00:00",
+  "generated_at_utc": "2026-12-16T06:45:08.338339+00:00",
   "latest_data_date": "2026-12-16",
   "oos_evaluation_end_date": "2026-11-17",
   "final_model_train_end_date": "2026-11-17",
   "target_definition": "未來 20 個交易日內相對於當日收盤最大跌幅 >= 10%",
   "latest": {
-    "taiex_close": 35407.54,
-    "risk_score": 99.7,
+    "taiex_close": 36866.52,
+    "risk_score": 98.8,
     "risk_level": "極端風險",
-    "event_probability": 0.6064,
-    "raw_event_probability": 0.7289,
+    "event_probability": 0.4374,
+    "raw_event_probability": 0.5102,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
-    "current_dd_60d_pct": -28.93
+    "current_dd_60d_pct": -26.0
   },
   "sub_risk_scores": {
     "technical": {
       "label": "技術面",
-      "score": 95.6,
+      "score": 91.5,
       "features": [
         "bias_ma20",
         "bias_ma60",
@@ -38,19 +38,17 @@
     },
     "macro": {
       "label": "全球總經",
-      "score": 61.3,
+      "score": 69.8,
       "features": [
         "vix_level",
         "vix_chg_5d",
-        "sox_ret_20d",
-        "usdtwd_chg_20d",
-        "us10y_diff_20d"
+        "usdtwd_chg_20d"
       ],
       "available": true
     },
     "volatility": {
       "label": "市場波動與流動性",
-      "score": 94.2,
+      "score": 92.7,
       "features": [
         "realized_vol_20d",
         "vol_ratio_20_60",
@@ -61,7 +59,7 @@
     },
     "breadth": {
       "label": "市場廣度",
-      "score": 79.0,
+      "score": 61.9,
       "features": [
         "tsmc_taiex_div_20d"
       ],
@@ -73,8 +71,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.3545,
-        "raw_prob": 0.3447,
+        "prob": 0.2653,
+        "raw_prob": 0.2283,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 127,
@@ -84,8 +82,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.3681,
-        "raw_prob": 0.3771,
+        "prob": 0.2841,
+        "raw_prob": 0.2621,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 290,
@@ -95,8 +93,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.3974,
-        "raw_prob": 0.5124,
+        "prob": 0.3314,
+        "raw_prob": 0.3804,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 530,
@@ -108,8 +106,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 10,
-        "prob": 0.7602,
-        "raw_prob": 0.8341,
+        "prob": 0.4804,
+        "raw_prob": 0.4947,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 28,
@@ -119,8 +117,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.3678,
-        "raw_prob": 0.3696,
+        "prob": 0.1641,
+        "raw_prob": 0.1159,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 69,
@@ -130,8 +128,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.6064,
-        "raw_prob": 0.7289,
+        "prob": 0.4374,
+        "raw_prob": 0.5102,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 170,
@@ -150,7 +148,7 @@
         "5d": {
           "prob": 0.0296,
           "status": "ok",
-          "candidate_prob": 0.3726,
+          "candidate_prob": 0.2991,
           "oos": {
             "count": 1438,
             "events": 62,
@@ -161,7 +159,7 @@
         "10d": {
           "prob": 0.0586,
           "status": "ok",
-          "candidate_prob": 0.321,
+          "candidate_prob": 0.2592,
           "oos": {
             "count": 1919,
             "events": 127,
@@ -172,7 +170,7 @@
         "20d": {
           "prob": 0.1034,
           "status": "ok",
-          "candidate_prob": 0.261,
+          "candidate_prob": 0.2504,
           "oos": {
             "count": 1909,
             "events": 214,
@@ -185,7 +183,7 @@
         "5d": {
           "prob": 0.0067,
           "status": "ok",
-          "candidate_prob": 0.1092,
+          "candidate_prob": 0.0682,
           "oos": {
             "count": 1438,
             "events": 14,
@@ -196,7 +194,7 @@
         "10d": {
           "prob": 0.0102,
           "status": "ok",
-          "candidate_prob": 0.0099,
+          "candidate_prob": 0.0101,
           "oos": {
             "count": 1919,
             "events": 26,
@@ -205,14 +203,14 @@
           }
         },
         "20d": {
-          "prob": 0.0326,
+          "prob": 0.0322,
           "status": "ok",
-          "candidate_prob": 0.0504,
+          "candidate_prob": 0.0437,
           "oos": {
             "count": 1909,
-            "events": 81,
-            "brier": 0.042782,
-            "baseline_brier": 0.041157
+            "events": 80,
+            "brier": 0.042281,
+            "baseline_brier": 0.040661
           }
         }
       }
@@ -5506,9 +5504,9 @@
     },
     {
       "date": "2026-12-16",
-      "taiex_close": 35407.54,
-      "risk_score": 99.7,
-      "event_probability": 0.6064,
+      "taiex_close": 36866.52,
+      "risk_score": 98.8,
+      "event_probability": 0.4374,
       "is_live_tail": true
     }
   ],
@@ -5521,23 +5519,23 @@
     "本系統輸出之綜合風險分數、子維度分數、事件機率與主動式 ETF 快照僅供研究與風險預警參考，不構成任何投資建議。"
   ],
   "feature_contributions": {
-    "bias_ma20": -0.8018,
-    "bias_ma60": 0.6441,
-    "bias_ma120": -0.0856,
-    "ret_5d": -0.1247,
-    "ret_20d": -0.5123,
-    "rsi_14": 0.1265,
+    "bias_ma20": -0.5075,
+    "bias_ma60": 0.5416,
+    "bias_ma120": -0.0739,
+    "ret_5d": -0.0753,
+    "ret_20d": -0.3679,
+    "rsi_14": 0.0872,
     "realized_vol_20d": 2.001,
-    "vol_ratio_20_60": -0.7794,
-    "downside_vol_20d": 0.7179,
+    "vol_ratio_20_60": -0.7491,
+    "downside_vol_20d": 0.6885,
     "current_dd_60d": 2.0372,
     "vol_zscore_20d": -0.0086,
-    "tsmc_taiex_div_20d": 0.0532,
-    "vix_level": -0.3126,
-    "vix_chg_5d": 0.0371,
-    "sox_ret_20d": 0.9443,
+    "tsmc_taiex_div_20d": 0.0025,
+    "vix_level": -0.2779,
+    "vix_chg_5d": 0.0208,
+    "sox_ret_20d": -0.0107,
     "usdtwd_chg_20d": 0.1168,
-    "us10y_diff_20d": 0.325,
+    "us10y_diff_20d": 0.0051,
     "inst_foreign_net_5d_z": -0.0429,
     "inst_total_net_5d_z": 0.0515,
     "margin_chg_20d": 0.0237,
@@ -5966,7 +5964,7 @@
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
     "as_of_date": "2026-12-04",
     "prev_date": "2026-12-03",
-    "generated_at": "2026-12-16 09:35:16 CST",
+    "generated_at": "2026-12-16 10:50:59 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 37,
     "published_etfs_count": 0,
@@ -5982,7 +5980,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-16 09:34:20",
+          "updated_at": "2026-12-16 10:41:39",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": 56735
         },
@@ -5999,7 +5997,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-16 09:34:20",
+          "updated_at": "2026-12-16 10:41:39",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -2643
         },
@@ -6016,7 +6014,7 @@
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-16 09:34:20",
+          "updated_at": "2026-12-16 10:41:39",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
           "foreign_net_lots": -8781
         },
@@ -6032,12 +6030,12 @@
       "taiex_open": 0.0,
       "taiex_volume": 0.0,
       "tsmc_close": 0.0,
-      "sp500_close": 0.0,
-      "nasdaq_close": 0.0,
-      "sox_close": 0.0,
+      "sp500_close": 0.0003,
+      "nasdaq_close": 0.0003,
+      "sox_close": 0.0003,
       "vix_close": 0.0,
       "dxy_close": 0.0,
-      "us10y_close": 0.0,
+      "us10y_close": 0.0003,
       "usdtwd_close": 0.0,
       "inst_foreign_net": 0.0007,
       "inst_trust_net": 0.0007,
@@ -6134,11 +6132,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 98.5,
+    "prev_risk_score": 99.7,
     "current_risk_level": "極端風險",
-    "current_risk_score": 99.7,
-    "score_delta": 1.2,
+    "current_risk_score": 98.8,
+    "score_delta": -0.9,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 99.7（較前次 +1.2））。"
+    "message": "風險等級維持 極端風險（分數 98.8（較前次 -0.9））。"
   }
 }
