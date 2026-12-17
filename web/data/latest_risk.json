@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-17T07:13:13.154313+00:00",
+  "generated_at_utc": "2026-12-17T10:47:45.891490+00:00",
   "latest_data_date": "2026-12-17",
   "oos_evaluation_end_date": "2026-11-19",
   "final_model_train_end_date": "2026-11-19",
@@ -6139,11 +6139,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 98.3,
+    "prev_risk_score": 99.9,
     "current_risk_level": "極端風險",
     "current_risk_score": 99.9,
-    "score_delta": 1.6,
+    "score_delta": 0.0,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 99.9（較前次 +1.6））。"
+    "message": "風險等級維持 極端風險（分數 99.9（較前次 +0.0））。"
   }
 }
