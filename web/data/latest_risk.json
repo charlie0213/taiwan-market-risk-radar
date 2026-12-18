@@ -1,16 +1,16 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-18T06:32:01.263013+00:00",
+  "generated_at_utc": "2026-12-18T10:22:06.846841+00:00",
   "latest_data_date": "2026-12-18",
   "oos_evaluation_end_date": "2026-11-20",
   "final_model_train_end_date": "2026-11-20",
   "target_definition": "未來 20 個交易日內相對於當日收盤最大跌幅 >= 10%",
   "latest": {
     "taiex_close": 38437.38,
-    "risk_score": 98.9,
+    "risk_score": 99.1,
     "risk_level": "極端風險",
-    "event_probability": 0.4691,
-    "raw_event_probability": 0.555,
+    "event_probability": 0.5002,
+    "raw_event_probability": 0.5972,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
@@ -32,9 +32,14 @@
     },
     "chips": {
       "label": "外資與籌碼",
-      "score": 50.0,
-      "features": [],
-      "available": false
+      "score": 46.1,
+      "features": [
+        "inst_foreign_net_5d_z",
+        "inst_total_net_5d_z",
+        "futures_foreign_oi_net_z60",
+        "futures_foreign_oi_chg_5d"
+      ],
+      "available": true
     },
     "macro": {
       "label": "全球總經",
@@ -73,8 +78,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.3514,
-        "raw_prob": 0.34,
+        "prob": 0.4105,
+        "raw_prob": 0.4215,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 129,
@@ -84,8 +89,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.3857,
-        "raw_prob": 0.3994,
+        "prob": 0.4522,
+        "raw_prob": 0.493,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 293,
@@ -95,8 +100,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.3423,
-        "raw_prob": 0.4006,
+        "prob": 0.3889,
+        "raw_prob": 0.4931,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 532,
@@ -108,8 +113,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 10,
-        "prob": 0.6145,
-        "raw_prob": 0.6683,
+        "prob": 0.5965,
+        "raw_prob": 0.6459,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 28,
@@ -119,8 +124,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.5108,
-        "raw_prob": 0.5698,
+        "prob": 0.4905,
+        "raw_prob": 0.5416,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 72,
@@ -130,8 +135,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.4691,
-        "raw_prob": 0.555,
+        "prob": 0.5002,
+        "raw_prob": 0.5972,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 171,
@@ -5507,8 +5512,8 @@
     {
       "date": "2026-12-18",
       "taiex_close": 38437.38,
-      "risk_score": 98.9,
-      "event_probability": 0.4691,
+      "risk_score": 99.1,
+      "event_probability": 0.5002,
       "is_live_tail": true
     }
   ],
@@ -5538,12 +5543,12 @@
     "sox_ret_20d": -0.5359,
     "usdtwd_chg_20d": 0.088,
     "us10y_diff_20d": 0.1097,
-    "inst_foreign_net_5d_z": -0.0432,
-    "inst_total_net_5d_z": 0.0521,
+    "inst_foreign_net_5d_z": -0.8682,
+    "inst_total_net_5d_z": 0.6616,
     "margin_chg_20d": 0.0242,
     "margin_taiex_div_20d": 0.0066,
-    "futures_foreign_oi_net_z60": 0.0394,
-    "futures_foreign_oi_chg_5d": -0.0002
+    "futures_foreign_oi_net_z60": 0.4432,
+    "futures_foreign_oi_chg_5d": -0.0155
   },
   "daily_metrics": {
     "model_type": "logistic_l2",
@@ -5790,7 +5795,7 @@
     "start_date": "2018-09-01",
     "end_date": "2026-11-20",
     "min_train_days": 500,
-    "futures_z60_missing_ratio": 0.0005,
+    "futures_z60_missing_ratio": 0.0,
     "rows": [
       {
         "feature_set": "core_17",
@@ -6039,12 +6044,12 @@
       "dxy_close": 0.0,
       "us10y_close": 0.0,
       "usdtwd_close": 0.0,
-      "inst_foreign_net": 0.0007,
-      "inst_trust_net": 0.0007,
-      "inst_total_net": 0.0007,
+      "inst_foreign_net": 0.0003,
+      "inst_trust_net": 0.0003,
+      "inst_total_net": 0.0003,
       "margin_balance": 0.0007,
       "short_balance": 0.0007,
-      "futures_foreign_oi_net": 0.2853
+      "futures_foreign_oi_net": 0.2849
     },
     "feature_availability": {
       "bias_ma20": "tw_close_t",
@@ -6076,10 +6081,10 @@
         "status": "ok",
         "data_id": null,
         "cache_path": "data/cache/finmind/TaiwanStockTotalInstitutionalInvestors.csv",
-        "rows": 16760,
+        "rows": 16766,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-17",
-        "missing_ratio": 0.000688,
+        "last_date": "2026-12-18",
+        "missing_ratio": 0.000344,
         "availability_timing": "tw_post_close_t",
         "columns": [
           "inst_foreign_net",
@@ -6116,10 +6121,10 @@
         "status": "ok",
         "data_id": "TX",
         "cache_path": "data/cache/finmind/TaiwanFuturesInstitutionalInvestors.csv",
-        "rows": 6240,
+        "rows": 6243,
         "first_date": "2018-06-05",
-        "last_date": "2026-12-17",
-        "missing_ratio": 0.285272,
+        "last_date": "2026-12-18",
+        "missing_ratio": 0.284928,
         "availability_timing": "tw_post_close_t",
         "columns": [
           "futures_foreign_oi_net"
@@ -6134,11 +6139,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 99.3,
+    "prev_risk_score": 98.9,
     "current_risk_level": "極端風險",
-    "current_risk_score": 98.9,
-    "score_delta": -0.4,
+    "current_risk_score": 99.1,
+    "score_delta": 0.2,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 98.9（較前次 -0.4））。"
+    "message": "風險等級維持 極端風險（分數 99.1（較前次 +0.2））。"
   }
 }
