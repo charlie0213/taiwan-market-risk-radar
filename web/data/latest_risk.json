@@ -1,16 +1,16 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-22T11:01:22.418166+00:00",
+  "generated_at_utc": "2026-12-22T14:26:37.281746+00:00",
   "latest_data_date": "2026-12-22",
   "oos_evaluation_end_date": "2026-11-24",
   "final_model_train_end_date": "2026-11-24",
   "target_definition": "未來 20 個交易日內相對於當日收盤最大跌幅 >= 10%",
   "latest": {
     "taiex_close": 38667.49,
-    "risk_score": 98.9,
+    "risk_score": 98.4,
     "risk_level": "極端風險",
-    "event_probability": 0.473,
-    "raw_event_probability": 0.5628,
+    "event_probability": 0.4073,
+    "raw_event_probability": 0.47,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
@@ -32,10 +32,12 @@
     },
     "chips": {
       "label": "外資與籌碼",
-      "score": 45.0,
+      "score": 38.2,
       "features": [
         "inst_foreign_net_5d_z",
         "inst_total_net_5d_z",
+        "margin_chg_20d",
+        "margin_taiex_div_20d",
         "futures_foreign_oi_net_z60",
         "futures_foreign_oi_chg_5d"
       ],
@@ -78,8 +80,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.2923,
-        "raw_prob": 0.2614,
+        "prob": 0.282,
+        "raw_prob": 0.2482,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 129,
@@ -89,8 +91,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.4879,
-        "raw_prob": 0.5416,
+        "prob": 0.4633,
+        "raw_prob": 0.5073,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 295,
@@ -100,8 +102,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.4352,
-        "raw_prob": 0.5826,
+        "prob": 0.4248,
+        "raw_prob": 0.563,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 533,
@@ -113,8 +115,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 10,
-        "prob": 0.1479,
-        "raw_prob": 0.0971,
+        "prob": 0.0878,
+        "raw_prob": 0.047,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 28,
@@ -124,8 +126,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.2401,
-        "raw_prob": 0.1986,
+        "prob": 0.1961,
+        "raw_prob": 0.1472,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 72,
@@ -135,8 +137,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.473,
-        "raw_prob": 0.5628,
+        "prob": 0.4073,
+        "raw_prob": 0.47,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 172,
@@ -5512,8 +5514,8 @@
     {
       "date": "2026-12-22",
       "taiex_close": 38667.49,
-      "risk_score": 98.9,
-      "event_probability": 0.473,
+      "risk_score": 98.4,
+      "event_probability": 0.4073,
       "is_live_tail": true
     }
   ],
@@ -5544,9 +5546,9 @@
     "usdtwd_chg_20d": 0.0967,
     "us10y_diff_20d": -0.0749,
     "inst_foreign_net_5d_z": -0.9473,
-    "inst_total_net_5d_z": 0.7827,
-    "margin_chg_20d": 0.0243,
-    "margin_taiex_div_20d": 0.007,
+    "inst_total_net_5d_z": 0.786,
+    "margin_chg_20d": -0.2588,
+    "margin_taiex_div_20d": -0.0859,
     "futures_foreign_oi_net_z60": 0.4388,
     "futures_foreign_oi_chg_5d": -0.0338
   },
@@ -5969,9 +5971,9 @@
   "active_etf_integration": {
     "available": true,
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
-    "as_of_date": "2026-12-21",
-    "prev_date": "2026-12-18",
-    "generated_at": "2026-12-22 00:24:19 CST",
+    "as_of_date": "2026-12-22",
+    "prev_date": "2026-12-21",
+    "generated_at": "2026-12-22 21:02:05 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 41,
     "published_etfs_count": 0,
@@ -5981,15 +5983,15 @@
         "code": "00981A",
         "name": "主動統一台股增長",
         "official_disclosure": {
-          "trade_date": "2026-12-21",
+          "trade_date": "2026-12-22",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-22 00:23:05",
+          "updated_at": "2026-12-22 21:00:24",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 8638
+          "foreign_net_lots": 26099
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
@@ -5998,15 +6000,15 @@
         "code": "00980A",
         "name": "主動野村臺灣優選",
         "official_disclosure": {
-          "trade_date": "2026-12-21",
+          "trade_date": "2026-12-22",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-22 00:23:05",
+          "updated_at": "2026-12-22 21:00:24",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 809
+          "foreign_net_lots": -495
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
@@ -6015,21 +6017,21 @@
         "code": "00982A",
         "name": "主動群益台灣強棒",
         "official_disclosure": {
-          "trade_date": "2026-12-21",
+          "trade_date": "2026-12-22",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-22 00:23:05",
+          "updated_at": "2026-12-22 21:00:24",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 23
+          "foreign_net_lots": -2377
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
       }
     ],
-    "note": "已成功連線讀取 2026-12-21 快照（共追蹤 41 檔主動式 ETF），目前投信官方當日持股明細皆為 PENDING（尚未公布），僅呈現狀態與已揭露之外資買賣超，絕不推估或捏造持股異動。"
+    "note": "已成功連線讀取 2026-12-22 快照（共追蹤 41 檔主動式 ETF），目前投信官方當日持股明細皆為 PENDING（尚未公布），僅呈現狀態與已揭露之外資買賣超，絕不推估或捏造持股異動。"
   },
   "data_quality": {
     "missing_ratio_by_col": {
@@ -6047,8 +6049,8 @@
       "inst_foreign_net": 0.0003,
       "inst_trust_net": 0.0003,
       "inst_total_net": 0.0003,
-      "margin_balance": 0.0007,
-      "short_balance": 0.0007,
+      "margin_balance": 0.0003,
+      "short_balance": 0.0003,
       "futures_foreign_oi_net": 0.2847
     },
     "feature_availability": {
@@ -6102,10 +6104,10 @@
         "status": "ok",
         "data_id": null,
         "cache_path": "data/cache/finmind/TaiwanStockTotalMarginPurchaseShortSale.csv",
-        "rows": 8748,
+        "rows": 8751,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-21",
-        "missing_ratio": 0.000688,
+        "last_date": "2026-12-22",
+        "missing_ratio": 0.000344,
         "availability_timing": "tw_post_close_t",
         "columns": [
           "margin_balance",
@@ -6141,9 +6143,9 @@
     "prev_risk_level": "極端風險",
     "prev_risk_score": 98.9,
     "current_risk_level": "極端風險",
-    "current_risk_score": 98.9,
-    "score_delta": 0.0,
+    "current_risk_score": 98.4,
+    "score_delta": -0.5,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 98.9（較前次 +0.0））。"
+    "message": "風險等級維持 極端風險（分數 98.4（較前次 -0.5））。"
   }
 }
