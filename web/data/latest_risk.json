@@ -1,25 +1,25 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-28T12:50:41.226926+00:00",
-  "latest_data_date": "2026-12-28",
-  "oos_evaluation_end_date": "2026-11-27",
-  "final_model_train_end_date": "2026-11-27",
+  "generated_at_utc": "2026-12-28T17:01:45.511115+00:00",
+  "latest_data_date": "2026-12-24",
+  "oos_evaluation_end_date": "2026-11-26",
+  "final_model_train_end_date": "2026-11-26",
   "target_definition": "未來 20 個交易日內相對於當日收盤最大跌幅 >= 10%",
   "latest": {
-    "taiex_close": 37870.34,
-    "risk_score": 94.8,
+    "taiex_close": 38040.02,
+    "risk_score": 95.3,
     "risk_level": "極端風險",
-    "event_probability": 0.23,
-    "raw_event_probability": 0.2204,
+    "event_probability": 0.2439,
+    "raw_event_probability": 0.2386,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
-    "current_dd_60d_pct": -23.99
+    "current_dd_60d_pct": -23.65
   },
   "sub_risk_scores": {
     "technical": {
       "label": "技術面",
-      "score": 82.7,
+      "score": 82.9,
       "features": [
         "bias_ma20",
         "bias_ma60",
@@ -32,7 +32,7 @@
     },
     "chips": {
       "label": "外資與籌碼",
-      "score": 22.9,
+      "score": 24.1,
       "features": [
         "inst_foreign_net_5d_z",
         "inst_total_net_5d_z",
@@ -45,31 +45,34 @@
     },
     "macro": {
       "label": "全球總經",
-      "score": 29.0,
+      "score": 35.5,
       "features": [
         "vix_level",
         "vix_chg_5d",
         "sox_ret_20d",
+        "usdtwd_chg_20d",
         "us10y_diff_20d"
       ],
       "available": true
     },
     "volatility": {
       "label": "市場波動與流動性",
-      "score": 76.9,
+      "score": 69.8,
       "features": [
         "realized_vol_20d",
         "vol_ratio_20_60",
         "downside_vol_20d",
-        "current_dd_60d"
+        "current_dd_60d",
+        "vol_zscore_20d"
       ],
       "available": true
     },
     "breadth": {
       "label": "市場廣度",
-      "score": 59.1,
+      "score": 52.2,
       "features": [
-        "tsmc_taiex_div_20d"
+        "tsmc_taiex_div_20d",
+        "vol_zscore_20d"
       ],
       "available": true
     }
@@ -79,33 +82,33 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.1954,
-        "raw_prob": 0.146,
+        "prob": 0.2279,
+        "raw_prob": 0.1833,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 129,
-        "negative_samples": 2777,
+        "negative_samples": 2776,
         "status": "ok"
       },
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.3507,
-        "raw_prob": 0.3471,
+        "prob": 0.3635,
+        "raw_prob": 0.365,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 297,
-        "negative_samples": 2604,
+        "negative_samples": 2603,
         "status": "ok"
       },
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.3384,
-        "raw_prob": 0.3811,
+        "prob": 0.3545,
+        "raw_prob": 0.412,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
-        "positive_samples": 536,
+        "positive_samples": 535,
         "negative_samples": 2355,
         "status": "ok"
       }
@@ -114,34 +117,34 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 10,
-        "prob": 0.0779,
-        "raw_prob": 0.0388,
+        "prob": 0.1155,
+        "raw_prob": 0.0673,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 28,
-        "negative_samples": 2878,
+        "negative_samples": 2877,
         "status": "ok"
       },
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 10,
-        "prob": 0.1547,
-        "raw_prob": 0.1047,
+        "prob": 0.1631,
+        "raw_prob": 0.1129,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 72,
-        "negative_samples": 2829,
+        "negative_samples": 2828,
         "status": "ok"
       },
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.23,
-        "raw_prob": 0.2204,
+        "prob": 0.2439,
+        "raw_prob": 0.2386,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 172,
-        "negative_samples": 2719,
+        "negative_samples": 2718,
         "status": "ok"
       }
     }
@@ -150,40 +153,40 @@
     "target": "close_on_day",
     "model_version": "close-day-historical-frequency-v1",
     "candidate_model_version": "close-day-multinomial-v1",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-24",
     "probabilities": {
       "dd_5pct": {
         "5d": {
           "prob": 0.0295,
           "status": "ok",
-          "candidate_prob": 0.1569,
+          "candidate_prob": 0.1657,
           "oos": {
-            "count": 1446,
+            "count": 1445,
             "events": 62,
-            "brier": 0.041745,
-            "baseline_brier": 0.041575
+            "brier": 0.041773,
+            "baseline_brier": 0.041603
           }
         },
         "10d": {
           "prob": 0.0595,
           "status": "ok",
-          "candidate_prob": 0.266,
+          "candidate_prob": 0.2632,
           "oos": {
-            "count": 1927,
+            "count": 1926,
             "events": 130,
-            "brier": 0.063965,
-            "baseline_brier": 0.06345
+            "brier": 0.063974,
+            "baseline_brier": 0.063481
           }
         },
         "20d": {
           "prob": 0.1035,
           "status": "ok",
-          "candidate_prob": 0.3154,
+          "candidate_prob": 0.3186,
           "oos": {
-            "count": 1917,
+            "count": 1916,
             "events": 215,
-            "brier": 0.105446,
-            "baseline_brier": 0.100761
+            "brier": 0.105497,
+            "baseline_brier": 0.100809
           }
         }
       },
@@ -191,40 +194,47 @@
         "5d": {
           "prob": 0.0067,
           "status": "ok",
-          "candidate_prob": 0.0244,
+          "candidate_prob": 0.0241,
           "oos": {
-            "count": 1446,
+            "count": 1445,
             "events": 14,
-            "brier": 0.00967,
-            "baseline_brier": 0.009622
+            "brier": 0.009677,
+            "baseline_brier": 0.009628
           }
         },
         "10d": {
           "prob": 0.0106,
           "status": "ok",
-          "candidate_prob": 0.008,
+          "candidate_prob": 0.0071,
           "oos": {
-            "count": 1927,
+            "count": 1926,
             "events": 27,
-            "brier": 0.013998,
-            "baseline_brier": 0.013891
+            "brier": 0.014006,
+            "baseline_brier": 0.013898
           }
         },
         "20d": {
-          "prob": 0.0321,
+          "prob": 0.0322,
           "status": "ok",
-          "candidate_prob": 0.023,
+          "candidate_prob": 0.0208,
           "oos": {
-            "count": 1917,
+            "count": 1916,
             "events": 80,
-            "brier": 0.04211,
-            "baseline_brier": 0.040494
+            "brier": 0.04213,
+            "baseline_brier": 0.040515
           }
         }
       }
     }
   },
   "history_series": [
+    {
+      "date": "2023-11-14",
+      "taiex_close": 16915.71,
+      "risk_score": 77.6,
+      "event_probability": 0.1175,
+      "is_live_tail": false
+    },
     {
       "date": "2023-11-15",
       "taiex_close": 17128.78,
@@ -5373,148 +5383,141 @@
     {
       "date": "2026-11-27",
       "taiex_close": 39308.08,
-      "risk_score": 98.9,
-      "event_probability": 0.41,
-      "is_live_tail": false
+      "risk_score": 99.7,
+      "event_probability": 0.6039,
+      "is_live_tail": true
     },
     {
       "date": "2026-11-30",
       "taiex_close": 41119.55,
-      "risk_score": 97.8,
-      "event_probability": 0.3704,
+      "risk_score": 98.5,
+      "event_probability": 0.428,
       "is_live_tail": true
     },
     {
       "date": "2026-12-01",
       "taiex_close": 41540.04,
-      "risk_score": 98.3,
-      "event_probability": 0.4171,
+      "risk_score": 98.7,
+      "event_probability": 0.4408,
       "is_live_tail": true
     },
     {
       "date": "2026-12-02",
       "taiex_close": 41252.01,
-      "risk_score": 97.1,
-      "event_probability": 0.3142,
+      "risk_score": 97.6,
+      "event_probability": 0.35,
       "is_live_tail": true
     },
     {
       "date": "2026-12-03",
       "taiex_close": 42043.09,
-      "risk_score": 96.1,
-      "event_probability": 0.2744,
+      "risk_score": 96.7,
+      "event_probability": 0.3003,
       "is_live_tail": true
     },
     {
       "date": "2026-12-04",
       "taiex_close": 40963.46,
-      "risk_score": 85.0,
-      "event_probability": 0.1213,
+      "risk_score": 86.8,
+      "event_probability": 0.1337,
       "is_live_tail": true
     },
     {
       "date": "2026-12-07",
       "taiex_close": 38886.28,
-      "risk_score": 89.7,
-      "event_probability": 0.1511,
+      "risk_score": 89.9,
+      "event_probability": 0.1533,
       "is_live_tail": true
     },
     {
       "date": "2026-12-08",
       "taiex_close": 38976.81,
-      "risk_score": 97.1,
-      "event_probability": 0.3199,
+      "risk_score": 97.2,
+      "event_probability": 0.322,
       "is_live_tail": true
     },
     {
       "date": "2026-12-09",
       "taiex_close": 38633.29,
       "risk_score": 97.4,
-      "event_probability": 0.3401,
+      "event_probability": 0.3439,
       "is_live_tail": true
     },
     {
       "date": "2026-12-10",
       "taiex_close": 38880.12,
-      "risk_score": 98.3,
-      "event_probability": 0.4132,
+      "risk_score": 98.4,
+      "event_probability": 0.4145,
       "is_live_tail": true
     },
     {
       "date": "2026-12-11",
       "taiex_close": 36814.39,
-      "risk_score": 98.8,
-      "event_probability": 0.4613,
+      "risk_score": 98.9,
+      "event_probability": 0.4635,
       "is_live_tail": true
     },
     {
       "date": "2026-12-14",
       "taiex_close": 37028.17,
-      "risk_score": 98.2,
-      "event_probability": 0.3996,
+      "risk_score": 98.4,
+      "event_probability": 0.4163,
       "is_live_tail": true
     },
     {
       "date": "2026-12-15",
       "taiex_close": 36102.06,
-      "risk_score": 97.6,
-      "event_probability": 0.3626,
+      "risk_score": 97.8,
+      "event_probability": 0.3741,
       "is_live_tail": true
     },
     {
       "date": "2026-12-16",
       "taiex_close": 36866.52,
-      "risk_score": 98.8,
-      "event_probability": 0.4562,
+      "risk_score": 99.0,
+      "event_probability": 0.472,
       "is_live_tail": true
     },
     {
       "date": "2026-12-17",
       "taiex_close": 38267.23,
-      "risk_score": 98.9,
-      "event_probability": 0.4646,
+      "risk_score": 99.0,
+      "event_probability": 0.4848,
       "is_live_tail": true
     },
     {
       "date": "2026-12-18",
       "taiex_close": 38437.38,
-      "risk_score": 98.1,
-      "event_probability": 0.3945,
+      "risk_score": 98.5,
+      "event_probability": 0.4301,
       "is_live_tail": true
     },
     {
       "date": "2026-12-21",
       "taiex_close": 39520.69,
-      "risk_score": 94.1,
-      "event_probability": 0.209,
+      "risk_score": 95.1,
+      "event_probability": 0.2362,
       "is_live_tail": true
     },
     {
       "date": "2026-12-22",
       "taiex_close": 38667.49,
-      "risk_score": 97.3,
-      "event_probability": 0.3369,
+      "risk_score": 97.8,
+      "event_probability": 0.3736,
       "is_live_tail": true
     },
     {
       "date": "2026-12-23",
       "taiex_close": 37271.13,
-      "risk_score": 96.2,
-      "event_probability": 0.2774,
+      "risk_score": 96.6,
+      "event_probability": 0.2958,
       "is_live_tail": true
     },
     {
       "date": "2026-12-24",
       "taiex_close": 38040.02,
-      "risk_score": 95.2,
-      "event_probability": 0.2355,
-      "is_live_tail": true
-    },
-    {
-      "date": "2026-12-28",
-      "taiex_close": 37870.34,
-      "risk_score": 94.8,
-      "event_probability": 0.23,
+      "risk_score": 95.3,
+      "event_probability": 0.2439,
       "is_live_tail": true
     }
   ],
@@ -5527,42 +5530,42 @@
     "本系統輸出之綜合風險分數、子維度分數、事件機率與主動式 ETF 快照僅供研究與風險預警參考，不構成任何投資建議。"
   ],
   "feature_contributions": {
-    "bias_ma20": -0.3661,
-    "bias_ma60": 0.1935,
-    "bias_ma120": -0.1102,
-    "ret_5d": 0.0282,
-    "ret_20d": -0.2437,
-    "rsi_14": 0.1382,
-    "realized_vol_20d": 0.7956,
-    "vol_ratio_20_60": 0.0509,
-    "downside_vol_20d": 0.8377,
-    "current_dd_60d": 2.1126,
-    "vol_zscore_20d": -0.0095,
-    "tsmc_taiex_div_20d": -0.0044,
-    "vix_level": 0.139,
-    "vix_chg_5d": -0.1326,
-    "sox_ret_20d": -0.7975,
-    "usdtwd_chg_20d": 0.0045,
-    "us10y_diff_20d": -0.1928,
-    "inst_foreign_net_5d_z": -1.0423,
-    "inst_total_net_5d_z": 0.8018,
-    "margin_chg_20d": -0.1445,
-    "margin_taiex_div_20d": 0.0275,
-    "futures_foreign_oi_net_z60": 0.063,
-    "futures_foreign_oi_chg_5d": 0.0157
+    "bias_ma20": -0.2968,
+    "bias_ma60": 0.2178,
+    "bias_ma120": -0.0883,
+    "ret_5d": -0.0043,
+    "ret_20d": -0.208,
+    "rsi_14": 0.2037,
+    "realized_vol_20d": 0.8888,
+    "vol_ratio_20_60": 0.0511,
+    "downside_vol_20d": 0.7966,
+    "current_dd_60d": 2.1166,
+    "vol_zscore_20d": -0.0294,
+    "tsmc_taiex_div_20d": 0.0209,
+    "vix_level": 0.1074,
+    "vix_chg_5d": -0.1766,
+    "sox_ret_20d": -0.8961,
+    "usdtwd_chg_20d": 0.1183,
+    "us10y_diff_20d": -0.1919,
+    "inst_foreign_net_5d_z": -1.1405,
+    "inst_total_net_5d_z": 0.8351,
+    "margin_chg_20d": -0.1584,
+    "margin_taiex_div_20d": -0.0055,
+    "futures_foreign_oi_net_z60": 0.1096,
+    "futures_foreign_oi_chg_5d": 0.0038
   },
   "daily_metrics": {
     "model_type": "logistic_l2",
-    "oos_days": 2121,
+    "oos_days": 2120,
     "positive_rate": 0.0731,
-    "oos_alert_rate": 0.2291,
-    "precision": 0.1296,
+    "oos_alert_rate": 0.2288,
+    "precision": 0.1299,
     "recall": 0.4065,
-    "pr_auc": 0.1231,
+    "pr_auc": 0.1237,
     "brier_score": 0.0699,
-    "raw_brier_score": 0.0726,
-    "naive_brier_score": 0.0677,
-    "brier_skill_score": -0.0324,
+    "raw_brier_score": 0.0725,
+    "naive_brier_score": 0.0678,
+    "brier_skill_score": -0.0313,
     "calibrated": true,
     "calibration_folds_applied": 15,
     "calibration_folds_fallback": 2,
@@ -5574,7 +5577,7 @@
     "caught_events": 6,
     "event_capture_rate": 0.6667,
     "median_lead_days": 11.0,
-    "false_alert_days": 381,
+    "false_alert_days": 380,
     "alert_rule": "risk_score >= 80.0 (in-fold purged-OOF 80th percentile)",
     "event_ranges": [
       [
@@ -5619,36 +5622,36 @@
     "selected_feature_set": "full_23",
     "selected_model": "logistic_l2",
     "guardrail_passed": false,
-    "selection_reason": "經 17/21/23 特徵消融比較，最佳研究配置為 full_23（23 特徵）+ logistic_l2：PR-AUC 0.1231、Brier 0.0699（常數基準 0.0677，BSS -0.0324）、誤報天數 381（亮燈率 22.9%）；選型護欄：未通過（research_only）。",
+    "selection_reason": "經 17/21/23 特徵消融比較，最佳研究配置為 full_23（23 特徵）+ logistic_l2：PR-AUC 0.1237、Brier 0.0699（常數基準 0.0678，BSS -0.0313）、誤報天數 380（亮燈率 22.9%）；選型護欄：未通過（research_only）。",
     "comparison_table": {
       "logistic_l2": {
-        "pr_auc": 0.1231,
+        "pr_auc": 0.1237,
         "brier_score": 0.0699,
-        "raw_brier_score": 0.0726,
-        "naive_brier_score": 0.0677,
-        "brier_skill_score": -0.0324,
+        "raw_brier_score": 0.0725,
+        "naive_brier_score": 0.0678,
+        "brier_skill_score": -0.0313,
         "event_capture_rate": 0.6667,
-        "false_alert_days": 381,
-        "oos_alert_rate": 0.2291,
-        "precision": 0.1296,
+        "false_alert_days": 380,
+        "oos_alert_rate": 0.2288,
+        "precision": 0.1299,
         "recall": 0.4065,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
       },
       "hist_gbdt": {
-        "pr_auc": 0.1211,
-        "brier_score": 0.0682,
+        "pr_auc": 0.1212,
+        "brier_score": 0.0683,
         "raw_brier_score": 0.0699,
-        "naive_brier_score": 0.0677,
+        "naive_brier_score": 0.0678,
         "brier_skill_score": -0.0074,
         "event_capture_rate": 0.7778,
         "false_alert_days": 356,
-        "oos_alert_rate": 0.2225,
+        "oos_alert_rate": 0.2226,
         "precision": 0.1335,
         "recall": 0.4065,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5661,17 +5664,17 @@
         "feature_set": "core_17",
         "feature_count": 17,
         "model_type": "logistic_l2",
-        "pr_auc": 0.1051,
+        "pr_auc": 0.1054,
         "brier_score": 0.0699,
-        "raw_brier_score": 0.0712,
-        "naive_brier_score": 0.0677,
-        "brier_skill_score": -0.0324,
+        "raw_brier_score": 0.0713,
+        "naive_brier_score": 0.0678,
+        "brier_skill_score": -0.0321,
         "event_capture_rate": 0.6667,
-        "false_alert_days": 372,
-        "oos_alert_rate": 0.223,
-        "precision": 0.1078,
+        "false_alert_days": 371,
+        "oos_alert_rate": 0.2226,
+        "precision": 0.1081,
         "recall": 0.329,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5681,16 +5684,16 @@
         "feature_count": 17,
         "model_type": "hist_gbdt",
         "pr_auc": 0.0863,
-        "brier_score": 0.0697,
-        "raw_brier_score": 0.071,
-        "naive_brier_score": 0.0677,
-        "brier_skill_score": -0.0293,
+        "brier_score": 0.0698,
+        "raw_brier_score": 0.0711,
+        "naive_brier_score": 0.0678,
+        "brier_skill_score": -0.0294,
         "event_capture_rate": 0.6667,
         "false_alert_days": 335,
-        "oos_alert_rate": 0.1952,
+        "oos_alert_rate": 0.1953,
         "precision": 0.0918,
         "recall": 0.2452,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": false,
         "passes_guardrail": false
@@ -5699,17 +5702,17 @@
         "feature_set": "core_plus_spot_margin_21",
         "feature_count": 21,
         "model_type": "logistic_l2",
-        "pr_auc": 0.1068,
+        "pr_auc": 0.107,
         "brier_score": 0.0702,
         "raw_brier_score": 0.0716,
-        "naive_brier_score": 0.0677,
-        "brier_skill_score": -0.0367,
+        "naive_brier_score": 0.0678,
+        "brier_skill_score": -0.0365,
         "event_capture_rate": 0.6667,
-        "false_alert_days": 390,
-        "oos_alert_rate": 0.2324,
-        "precision": 0.1136,
+        "false_alert_days": 389,
+        "oos_alert_rate": 0.2321,
+        "precision": 0.1138,
         "recall": 0.3613,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5721,14 +5724,14 @@
         "pr_auc": 0.1153,
         "brier_score": 0.0685,
         "raw_brier_score": 0.0701,
-        "naive_brier_score": 0.0677,
+        "naive_brier_score": 0.0678,
         "brier_skill_score": -0.0111,
         "event_capture_rate": 0.7778,
         "false_alert_days": 365,
-        "oos_alert_rate": 0.2301,
+        "oos_alert_rate": 0.2302,
         "precision": 0.1189,
         "recall": 0.3742,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5737,17 +5740,17 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "logistic_l2",
-        "pr_auc": 0.1231,
+        "pr_auc": 0.1237,
         "brier_score": 0.0699,
-        "raw_brier_score": 0.0726,
-        "naive_brier_score": 0.0677,
-        "brier_skill_score": -0.0324,
+        "raw_brier_score": 0.0725,
+        "naive_brier_score": 0.0678,
+        "brier_skill_score": -0.0313,
         "event_capture_rate": 0.6667,
-        "false_alert_days": 381,
-        "oos_alert_rate": 0.2291,
-        "precision": 0.1296,
+        "false_alert_days": 380,
+        "oos_alert_rate": 0.2288,
+        "precision": 0.1299,
         "recall": 0.4065,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5756,17 +5759,17 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1211,
-        "brier_score": 0.0682,
+        "pr_auc": 0.1212,
+        "brier_score": 0.0683,
         "raw_brier_score": 0.0699,
-        "naive_brier_score": 0.0677,
+        "naive_brier_score": 0.0678,
         "brier_skill_score": -0.0074,
         "event_capture_rate": 0.7778,
         "false_alert_days": 356,
-        "oos_alert_rate": 0.2225,
+        "oos_alert_rate": 0.2226,
         "precision": 0.1335,
         "recall": 0.4065,
-        "oos_days": 2121,
+        "oos_days": 2120,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5776,17 +5779,17 @@
       "feature_set": "full_23",
       "feature_count": 23,
       "model_type": "logistic_l2",
-      "pr_auc": 0.1231,
+      "pr_auc": 0.1237,
       "brier_score": 0.0699,
-      "raw_brier_score": 0.0726,
-      "naive_brier_score": 0.0677,
-      "brier_skill_score": -0.0324,
+      "raw_brier_score": 0.0725,
+      "naive_brier_score": 0.0678,
+      "brier_skill_score": -0.0313,
       "event_capture_rate": 0.6667,
-      "false_alert_days": 381,
-      "oos_alert_rate": 0.2291,
-      "precision": 0.1296,
+      "false_alert_days": 380,
+      "oos_alert_rate": 0.2288,
+      "precision": 0.1299,
       "recall": 0.4065,
-      "oos_days": 2121,
+      "oos_days": 2120,
       "beats_naive_brier": false,
       "beats_phase1_prauc": true,
       "passes_guardrail": false
@@ -5794,7 +5797,7 @@
   },
   "clean_futures_subsample_201809": {
     "start_date": "2018-09-01",
-    "end_date": "2026-11-27",
+    "end_date": "2026-11-26",
     "min_train_days": 500,
     "futures_z60_missing_ratio": 0.0,
     "rows": [
@@ -5806,13 +5809,13 @@
         "brier_score": 0.0818,
         "raw_brier_score": 0.0831,
         "naive_brier_score": 0.0762,
-        "brier_skill_score": -0.0731,
+        "brier_skill_score": -0.073,
         "event_capture_rate": 0.5714,
-        "false_alert_days": 237,
-        "oos_alert_rate": 0.2014,
-        "precision": 0.1007,
+        "false_alert_days": 236,
+        "oos_alert_rate": 0.2008,
+        "precision": 0.101,
         "recall": 0.2439,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": false,
         "beats_phase1_prauc": false,
         "passes_guardrail": false
@@ -5822,16 +5825,16 @@
         "feature_count": 17,
         "model_type": "hist_gbdt",
         "pr_auc": 0.0961,
-        "brier_score": 0.0781,
+        "brier_score": 0.0782,
         "raw_brier_score": 0.0796,
         "naive_brier_score": 0.0762,
-        "brier_skill_score": -0.025,
+        "brier_skill_score": -0.0251,
         "event_capture_rate": 0.7143,
         "false_alert_days": 184,
-        "oos_alert_rate": 0.1716,
+        "oos_alert_rate": 0.1717,
         "precision": 0.1299,
         "recall": 0.2683,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5840,17 +5843,17 @@
         "feature_set": "core_plus_spot_margin_21",
         "feature_count": 21,
         "model_type": "logistic_l2",
-        "pr_auc": 0.0845,
+        "pr_auc": 0.0846,
         "brier_score": 0.0811,
         "raw_brier_score": 0.0824,
         "naive_brier_score": 0.0762,
-        "brier_skill_score": -0.0637,
+        "brier_skill_score": -0.0635,
         "event_capture_rate": 0.5714,
-        "false_alert_days": 233,
-        "oos_alert_rate": 0.1986,
-        "precision": 0.1088,
+        "false_alert_days": 232,
+        "oos_alert_rate": 0.1981,
+        "precision": 0.1092,
         "recall": 0.2602,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": false,
         "beats_phase1_prauc": false,
         "passes_guardrail": false
@@ -5859,17 +5862,17 @@
         "feature_set": "core_plus_spot_margin_21",
         "feature_count": 21,
         "model_type": "hist_gbdt",
-        "pr_auc": 0.1304,
+        "pr_auc": 0.1305,
         "brier_score": 0.0766,
-        "raw_brier_score": 0.0782,
+        "raw_brier_score": 0.0783,
         "naive_brier_score": 0.0762,
         "brier_skill_score": -0.0047,
         "event_capture_rate": 0.8571,
         "false_alert_days": 174,
-        "oos_alert_rate": 0.1655,
+        "oos_alert_rate": 0.1657,
         "precision": 0.1347,
         "recall": 0.2683,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5878,17 +5881,17 @@
         "feature_set": "full_23",
         "feature_count": 23,
         "model_type": "logistic_l2",
-        "pr_auc": 0.1059,
+        "pr_auc": 0.1064,
         "brier_score": 0.0794,
         "raw_brier_score": 0.0816,
         "naive_brier_score": 0.0762,
-        "brier_skill_score": -0.0421,
+        "brier_skill_score": -0.0415,
         "event_capture_rate": 0.5714,
-        "false_alert_days": 208,
-        "oos_alert_rate": 0.1757,
-        "precision": 0.1385,
+        "false_alert_days": 207,
+        "oos_alert_rate": 0.1751,
+        "precision": 0.139,
         "recall": 0.2927,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": false,
         "beats_phase1_prauc": true,
         "passes_guardrail": false
@@ -5899,15 +5902,15 @@
         "model_type": "hist_gbdt",
         "pr_auc": 0.1365,
         "brier_score": 0.0761,
-        "raw_brier_score": 0.078,
+        "raw_brier_score": 0.0781,
         "naive_brier_score": 0.0762,
         "brier_skill_score": 0.0016,
         "event_capture_rate": 0.7143,
         "false_alert_days": 135,
-        "oos_alert_rate": 0.1466,
+        "oos_alert_rate": 0.1467,
         "precision": 0.1889,
         "recall": 0.3333,
-        "oos_days": 1480,
+        "oos_days": 1479,
         "beats_naive_brier": true,
         "beats_phase1_prauc": true,
         "passes_guardrail": true
@@ -5919,15 +5922,15 @@
       "model_type": "hist_gbdt",
       "pr_auc": 0.1365,
       "brier_score": 0.0761,
-      "raw_brier_score": 0.078,
+      "raw_brier_score": 0.0781,
       "naive_brier_score": 0.0762,
       "brier_skill_score": 0.0016,
       "event_capture_rate": 0.7143,
       "false_alert_days": 135,
-      "oos_alert_rate": 0.1466,
+      "oos_alert_rate": 0.1467,
       "precision": 0.1889,
       "recall": 0.3333,
-      "oos_days": 1480,
+      "oos_days": 1479,
       "beats_naive_brier": true,
       "beats_phase1_prauc": true,
       "passes_guardrail": true
@@ -5935,15 +5938,15 @@
   },
   "strategy_comparison": {
     "Buy_and_Hold": {
-      "cagr_pct": 16.53,
+      "cagr_pct": 16.48,
       "max_drawdown_pct": -31.63,
-      "sharpe": 0.81,
+      "sharpe": 0.8,
       "total_turnover": 0.0,
       "avg_exposure_pct": 100.0,
       "execution_price_basis": "T+1_open"
     },
     "MA60_Hedge": {
-      "cagr_pct": 10.91,
+      "cagr_pct": 10.92,
       "max_drawdown_pct": -27.04,
       "sharpe": 0.79,
       "total_turnover": 117.0,
@@ -5951,15 +5954,15 @@
       "execution_price_basis": "T+1_open"
     },
     "AI_Risk_Radar": {
-      "cagr_pct": 9.64,
+      "cagr_pct": 9.63,
       "max_drawdown_pct": -32.32,
       "sharpe": 0.67,
       "total_turnover": 31.5,
-      "avg_exposure_pct": 73.2,
+      "avg_exposure_pct": 73.3,
       "execution_price_basis": "T+1_open"
     },
     "AI_MA60_Hybrid": {
-      "cagr_pct": 10.5,
+      "cagr_pct": 10.49,
       "max_drawdown_pct": -26.6,
       "sharpe": 0.79,
       "total_turnover": 64.0,
@@ -5970,9 +5973,9 @@
   "active_etf_integration": {
     "available": true,
     "source": "https://raw.githubusercontent.com/charlie0213/-ETF-/main/data/json/latest.json",
-    "as_of_date": "2026-12-24",
-    "prev_date": "2026-12-23",
-    "generated_at": "2026-12-26 03:59:12 CST",
+    "as_of_date": "2026-12-28",
+    "prev_date": "2026-12-24",
+    "generated_at": "2026-12-28 22:55:03 CST",
     "attribution_rule": "明確區分「官方揭露」持股權重／張數與「扣除申贖後推估異動」",
     "total_tracked_etfs": 41,
     "published_etfs_count": 0,
@@ -5982,15 +5985,15 @@
         "code": "00981A",
         "name": "主動統一台股增長",
         "official_disclosure": {
-          "trade_date": "2026-12-24",
+          "trade_date": "2026-12-28",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-26 03:57:51",
+          "updated_at": "2026-12-28 22:53:09",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 33116
+          "foreign_net_lots": 6871
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
@@ -5999,15 +6002,15 @@
         "code": "00980A",
         "name": "主動野村臺灣優選",
         "official_disclosure": {
-          "trade_date": "2026-12-24",
+          "trade_date": "2026-12-28",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-26 03:57:51",
+          "updated_at": "2026-12-28 22:53:09",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 1076
+          "foreign_net_lots": -221
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
@@ -6016,21 +6019,21 @@
         "code": "00982A",
         "name": "主動群益台灣強棒",
         "official_disclosure": {
-          "trade_date": "2026-12-24",
+          "trade_date": "2026-12-28",
           "status": "PENDING",
           "source": "官方網站",
           "nav": null,
           "aum_million": null,
           "units_thousand": null,
-          "updated_at": "2026-12-26 03:57:51",
+          "updated_at": "2026-12-28 22:53:09",
           "error_msg": "今日資料尚未公布，排程持續輪詢中",
-          "foreign_net_lots": 4804
+          "foreign_net_lots": -1075
         },
         "estimated_moves": [],
         "note": "當日資料尚未完成更新，不進行出清判定"
       }
     ],
-    "note": "已成功連線讀取 2026-12-24 快照（共追蹤 41 檔主動式 ETF），目前投信官方當日持股明細皆為 PENDING（尚未公布），僅呈現狀態與已揭露之外資買賣超，絕不推估或捏造持股異動。"
+    "note": "已成功連線讀取 2026-12-28 快照（共追蹤 41 檔主動式 ETF），目前投信官方當日持股明細皆為 PENDING（尚未公布），僅呈現狀態與已揭露之外資買賣超，絕不推估或捏造持股異動。"
   },
   "data_quality": {
     "missing_ratio_by_col": {
@@ -6044,7 +6047,7 @@
       "vix_close": 0.0,
       "dxy_close": 0.0,
       "us10y_close": 0.0,
-      "usdtwd_close": 0.0003,
+      "usdtwd_close": 0.0,
       "inst_foreign_net": 0.0003,
       "inst_trust_net": 0.0003,
       "inst_total_net": 0.0003,
@@ -6084,7 +6087,7 @@
         "cache_path": "data/cache/finmind/TaiwanStockTotalInstitutionalInvestors.csv",
         "rows": 16796,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-28",
+        "last_date": "2026-12-24",
         "missing_ratio": 0.000344,
         "availability_timing": "tw_post_close_t",
         "columns": [
@@ -6105,7 +6108,7 @@
         "cache_path": "data/cache/finmind/TaiwanStockTotalMarginPurchaseShortSale.csv",
         "rows": 8760,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-28",
+        "last_date": "2026-12-24",
         "missing_ratio": 0.000344,
         "availability_timing": "tw_post_close_t",
         "columns": [
@@ -6124,7 +6127,7 @@
         "cache_path": "data/cache/finmind/TaiwanFuturesInstitutionalInvestors.csv",
         "rows": 8760,
         "first_date": "2015-01-05",
-        "last_date": "2026-12-28",
+        "last_date": "2026-12-24",
         "missing_ratio": 0.000344,
         "availability_timing": "tw_post_close_t",
         "columns": [
@@ -6140,11 +6143,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 95.5,
+    "prev_risk_score": 94.8,
     "current_risk_level": "極端風險",
-    "current_risk_score": 94.8,
-    "score_delta": -0.7,
+    "current_risk_score": 95.3,
+    "score_delta": 0.5,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 94.8（較前次 -0.7））。"
+    "message": "風險等級維持 極端風險（分數 95.3（較前次 +0.5））。"
   }
 }
