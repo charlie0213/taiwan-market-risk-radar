@@ -1,6 +1,6 @@
 {
   "model_version": "phase2.2-logistic_l2-full_23-purged-oof-v0.2.2",
-  "generated_at_utc": "2026-12-29T08:17:27.134420+00:00",
+  "generated_at_utc": "2026-12-29T12:02:20.394917+00:00",
   "latest_data_date": "2026-12-29",
   "oos_evaluation_end_date": "2026-11-30",
   "final_model_train_end_date": "2026-11-30",
@@ -9,8 +9,8 @@
     "taiex_close": 38774.44,
     "risk_score": 97.6,
     "risk_level": "極端風險",
-    "event_probability": 0.3572,
-    "raw_event_probability": 0.4022,
+    "event_probability": 0.3573,
+    "raw_event_probability": 0.4024,
     "percentile_reference_source": "in_fold_purged_oof_4fold",
     "calibration_applied": true,
     "calibration_note": "purged_oof_platt_scaling_applied",
@@ -78,8 +78,8 @@
       "5d": {
         "horizon_days": 5,
         "threshold_pct": 5,
-        "prob": 0.2534,
-        "raw_prob": 0.2139,
+        "prob": 0.2535,
+        "raw_prob": 0.214,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 130,
@@ -89,8 +89,8 @@
       "10d": {
         "horizon_days": 10,
         "threshold_pct": 5,
-        "prob": 0.3647,
-        "raw_prob": 0.3667,
+        "prob": 0.3648,
+        "raw_prob": 0.3668,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 297,
@@ -100,7 +100,7 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 5,
-        "prob": 0.3412,
+        "prob": 0.3413,
         "raw_prob": 0.3855,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
@@ -125,7 +125,7 @@
         "horizon_days": 10,
         "threshold_pct": 10,
         "prob": 0.1855,
-        "raw_prob": 0.1369,
+        "raw_prob": 0.137,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 72,
@@ -135,8 +135,8 @@
       "20d": {
         "horizon_days": 20,
         "threshold_pct": 10,
-        "prob": 0.3572,
-        "raw_prob": 0.4022,
+        "prob": 0.3573,
+        "raw_prob": 0.4024,
         "calibration_applied": true,
         "calibration_note": "purged_oof_platt_scaling_applied",
         "positive_samples": 173,
@@ -5513,7 +5513,7 @@
       "date": "2026-12-29",
       "taiex_close": 38774.44,
       "risk_score": 97.6,
-      "event_probability": 0.3572,
+      "event_probability": 0.3573,
       "is_live_tail": true
     }
   ],
@@ -5544,7 +5544,7 @@
     "usdtwd_chg_20d": 0.044,
     "us10y_diff_20d": -0.0943,
     "inst_foreign_net_5d_z": -0.9361,
-    "inst_total_net_5d_z": 0.7109,
+    "inst_total_net_5d_z": 0.7117,
     "margin_chg_20d": 0.0271,
     "margin_taiex_div_20d": 0.0064,
     "futures_foreign_oi_net_z60": 0.1991,
@@ -6139,11 +6139,11 @@
   },
   "latest_alert_transition": {
     "prev_risk_level": "極端風險",
-    "prev_risk_score": 95.3,
+    "prev_risk_score": 97.6,
     "current_risk_level": "極端風險",
     "current_risk_score": 97.6,
-    "score_delta": 2.3,
+    "score_delta": 0.0,
     "level_changed": false,
-    "message": "風險等級維持 極端風險（分數 97.6（較前次 +2.3））。"
+    "message": "風險等級維持 極端風險（分數 97.6（較前次 +0.0））。"
   }
 }
